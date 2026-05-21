@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Environment variables — NEVER commit these
+.env
+.env.local
+.env.*
+
+# Netlify local dev
+.netlify/
+
+# Editor
+.vscode/
+*.swp

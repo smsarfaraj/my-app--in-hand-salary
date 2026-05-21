@@ -1,0 +1,36 @@
+[build]
+  publish   = "."
+  functions = "netlify/functions"
+
+# Required env vars (set in Netlify dashboard → Site settings → Environment variables):
+#   SUPABASE_URL       — your Supabase project URL
+#   SUPABASE_ANON_KEY  — your Supabase anon/public key
+#   SITE_ID            — your Netlify site ID (e.g. "abc123def") — used to lock CORS
+#                        to YOUR preview deploys only, not arbitrary *.netlify.app sites
+
+# Route /api/* to Netlify Functions — credentials stay server-side
+[[redirects]]
+  from   = "/api/feedback"
+  to     = "/.netlify/functions/feedback"
+  status = 200
+
+[[redirects]]
+  from   = "/api/analytics"
+  to     = "/.netlify/functions/analytics"
+  status = 200
+
+[[redirects]]
+  from   = "/api/log-calc"
+  to     = "/.netlify/functions/log-calc"
+  status = 200
+
+# Security headers for all pages
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none';"

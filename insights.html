@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script>(function(){if(localStorage.getItem('ihs_theme')==='light')document.documentElement.classList.remove('dark');})()</script>
+  <meta name="description" content="Your complete Indian salary insights — CTC breakdown, tax, EPF, savings projection, full transparency for FY 2026-27."/>
+  <meta property="og:title" content="Your Salary Insights — in-hand-salary.com"/>
+  <meta property="og:type" content="website"/>
+  <title>Your Salary Insights — in-hand-salary.com</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"
+          integrity="sha512-z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="
+          crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Geist:wght@400;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config={darkMode:"class",theme:{extend:{colors:{"background":"#0b1326","surface":"#0b1326","surface-dim":"#0b1326","surface-bright":"#31394d","surface-container-lowest":"#060e20","surface-container-low":"#131b2e","surface-container":"#171f33","surface-container-high":"#222a3d","surface-container-highest":"#2d3449","surface-variant":"#2d3449","on-surface":"#dae2fd","on-surface-variant":"#c7c4d7","outline":"#908fa0","outline-variant":"#464554","primary":"#c0c1ff","primary-container":"#8083ff","on-primary":"#1000a9","primary-fixed":"#e1e0ff","primary-fixed-dim":"#c0c1ff","inverse-primary":"#494bd6","secondary":"#44e2cd","secondary-container":"#03c6b2","on-secondary":"#003731","secondary-fixed":"#62fae3","secondary-fixed-dim":"#3cddc7","on-secondary-fixed":"#00201c","on-secondary-container":"#004d44","tertiary":"#ddb7ff","tertiary-container":"#b76dff","on-tertiary":"#490080","tertiary-fixed":"#f0dbff","error":"#ffb4ab","on-error":"#690005","on-background":"#dae2fd","surface-tint":"#c0c1ff","inverse-surface":"#dae2fd","inverse-on-surface":"#283044","on-primary-fixed":"#07006c","on-primary-container":"#0d0096","on-error-container":"#ffdad6"},borderRadius:{"DEFAULT":"1rem","lg":"2rem","xl":"3rem","full":"9999px"},spacing:{"unit":"8px","element-padding":"16px","gutter":"24px","container-margin":"32px","section-gap":"80px"},fontFamily:{"display-xl":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-lg":["Geist"],"body-md":["Geist"],"label-sm":["Geist"]},fontSize:{"display-xl":["64px",{lineHeight:"1.1",letterSpacing:"-0.04em",fontWeight:"800"}],"headline-lg":["32px",{lineHeight:"1.2",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-md":["24px",{lineHeight:"1.3",fontWeight:"600"}],"body-lg":["18px",{lineHeight:"1.6",fontWeight:"400"}],"body-md":["16px",{lineHeight:"1.5",fontWeight:"400"}],"label-sm":["12px",{lineHeight:"1",letterSpacing:"0.05em",fontWeight:"600"}]}}}}
+  </script>
+  <style>
+    .glass-panel{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-top:1px solid rgba(255,255,255,0.2);border-left:1px solid rgba(255,255,255,0.2);}
+    .liquid-bg{background:radial-gradient(circle at 20% 30%,rgba(192,193,255,0.15) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(68,226,205,0.1) 0%,transparent 50%);background-color:#0b1326;}
+    .liquid-btn{background:linear-gradient(135deg,#8083ff 0%,#494bd6 100%);border:1px solid rgba(255,255,255,0.2);box-shadow:inset 1px 1px 0 rgba(255,255,255,0.3),0 8px 16px rgba(128,131,255,0.2);transition:all 0.3s cubic-bezier(0.25,0.8,0.25,1);}
+    .liquid-btn:hover{transform:scale(1.03);box-shadow:inset 1px 1px 0 rgba(255,255,255,0.4),0 14px 28px rgba(128,131,255,0.4);}
+    .glow-text-primary{text-shadow:0 0 20px rgba(192,193,255,0.4);}
+    .glow-text-secondary{text-shadow:0 0 20px rgba(68,226,205,0.4);}
+    .bar{border-radius:4px 4px 0 0;transition:height 0.6s cubic-bezier(0.34,1.56,0.64,1);}
+    .field{width:100%;background:rgba(23,31,51,0.7) !important;border:1px solid rgba(255,255,255,0.08) !important;color:#dae2fd !important;padding:9px 12px !important;border-radius:10px !important;font-size:13px !important;font-family:Geist,sans-serif !important;transition:all 0.2s;outline:none !important;box-shadow:none !important;}
+    .field:focus{border-color:#c0c1ff !important;background:rgba(23,31,51,0.95) !important;box-shadow:0 0 0 3px rgba(192,193,255,0.1) !important;}
+    .field::placeholder{color:rgba(192,193,255,0.32) !important;}
+    select.field{appearance:none !important;}
+    textarea.field{resize:none !important;}
+    .field:-webkit-autofill,.field:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px rgba(23,31,51,0.95) inset !important;-webkit-text-fill-color:#dae2fd !important;}
+    .reaction-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);cursor:pointer;transition:all 0.2s;}
+    .reaction-btn:hover{background:rgba(255,255,255,0.08);transform:translateY(-1px);}
+    .reaction-btn.selected{border-color:rgba(68,226,205,0.5);background:rgba(68,226,205,0.08);}
+    tr.total-row td{background:rgba(255,255,255,0.04);}
+    tr.section-header td{background:rgba(255,255,255,0.03);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(199,196,215,0.6);padding:8px 16px 6px;}
+    body{min-height:100dvh;}
+    .theme-toggle-btn{background:rgba(192,193,255,0.12);border:1px solid rgba(192,193,255,0.2);color:#c0c1ff;transition:all 0.25s;}
+    .theme-toggle-btn:hover{background:rgba(192,193,255,0.22);transform:scale(1.1);}
+    #visitor_pill{transition:opacity 0.6s ease;}
+    header nav a{font-size:15px !important;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;}
+    @media(max-width:767px){.text-display-xl{font-size:36px !important;line-height:1.2 !important;}}
+    @media(min-width:768px) and (max-width:1023px){.text-display-xl{font-size:48px !important;}}
+
+    /* ═══ WARM LIGHT MODE ═══════════════════════════════════════════════════ */
+    html:not(.dark) body,html:not(.dark) .liquid-bg{background-color:#fdf6ee !important;}
+    html:not(.dark) .liquid-bg{
+      background:
+        radial-gradient(circle at 18% 28%,rgba(200,140,60,0.10) 0%,transparent 50%),
+        radial-gradient(circle at 82% 68%,rgba(60,160,120,0.08) 0%,transparent 50%),
+        #fdf6ee !important;
+    }
+    html:not(.dark) .glass-panel{
+      background:rgba(255,251,243,0.96) !important;
+      border-color:rgba(185,130,60,0.28) !important;
+      box-shadow:0 2px 20px rgba(160,100,30,0.13),0 1px 4px rgba(0,0,0,0.07) !important;
+    }
+    html:not(.dark) header{background:rgba(253,246,232,0.98) !important;border-color:rgba(185,130,60,0.25) !important;box-shadow:0 1px 0 rgba(185,130,60,0.18) !important;}
+    html:not(.dark) .text-on-surface,html:not(.dark) .text-on-background{color:#1a0a00 !important;}
+    html:not(.dark) .text-on-surface-variant{color:#6b3818 !important;}
+    html:not(.dark) .text-primary{color:#6d28d9 !important;}
+    html:not(.dark) .text-secondary{color:#047857 !important;}
+    html:not(.dark) .text-tertiary{color:#7c3aed !important;}
+    html:not(.dark) .text-error{color:#b91c1c !important;}
+    html:not(.dark) h1,html:not(.dark) h2,html:not(.dark) h3{color:#1a0a00 !important;}
+    html:not(.dark) .text-white{color:#1a0a00 !important;}
+    html:not(.dark) .text-transparent.bg-clip-text{background-image:linear-gradient(to right,#6d28d9,#047857) !important;-webkit-background-clip:text;background-clip:text;}
+    html:not(.dark) .glow-text-primary{text-shadow:0 0 20px rgba(109,40,217,0.22);}
+    html:not(.dark) .glow-text-secondary{text-shadow:0 0 20px rgba(4,120,87,0.20);}
+    html:not(.dark) .liquid-btn{background:linear-gradient(135deg,#7c3aed,#5b21b6) !important;box-shadow:0 8px 20px rgba(124,58,237,0.30) !important;color:#ffffff !important;}
+    html:not(.dark) .liquid-btn span{color:#ffffff !important;}
+    html:not(.dark) .theme-toggle-btn{background:rgba(109,40,217,0.1);border:1px solid rgba(109,40,217,0.25);color:#6d28d9;}
+    html:not(.dark) .border-white\/10{border-color:rgba(185,130,60,0.2) !important;}
+    html:not(.dark) .border-white\/5{border-color:rgba(185,130,60,0.13) !important;}
+    html:not(.dark) nav.fixed.bottom-0{background:rgba(253,246,232,0.99) !important;border-color:rgba(185,130,60,0.25) !important;}
+    html:not(.dark) #visitor_pill{border-color:rgba(185,130,60,0.28) !important;background:rgba(253,246,232,0.85) !important;color:#6b3818 !important;}
+    html:not(.dark) table th{color:#6b3818 !important;border-color:rgba(185,130,60,0.18) !important;}
+    html:not(.dark) table td{color:#1a0a00 !important;border-color:rgba(185,130,60,0.13) !important;}
+    html:not(.dark) tr.total-row td{background:rgba(109,40,217,0.08) !important;}
+    html:not(.dark) tr.section-header td{color:rgba(107,56,24,0.78) !important;background:rgba(200,140,60,0.08) !important;}
+    html:not(.dark) .field{background:rgba(255,248,237,0.97) !important;color:#1a0a00 !important;border-color:rgba(185,130,60,0.40) !important;}
+    html:not(.dark) .field:focus{background:#ffffff !important;border-color:#6d28d9 !important;box-shadow:0 0 0 3px rgba(109,40,217,0.1) !important;}
+    html:not(.dark) .field::placeholder{color:rgba(107,56,24,0.52) !important;}
+    html:not(.dark) .field:-webkit-autofill,html:not(.dark) .field:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px rgba(255,248,237,0.99) inset !important;-webkit-text-fill-color:#1a0a00 !important;}
+    html:not(.dark) .reaction-btn{background:rgba(255,248,237,0.88) !important;border-color:rgba(185,130,60,0.28) !important;color:#1a0a00 !important;}
+    html:not(.dark) .reaction-btn:hover{background:rgba(255,244,224,1) !important;border-color:rgba(185,130,60,0.45) !important;}
+    html:not(.dark) .reaction-btn.selected{border-color:rgba(4,120,87,0.55) !important;background:rgba(4,120,87,0.11) !important;color:#047857 !important;}
+    html:not(.dark) .bg-surface-container-low\/50{background:rgba(185,130,60,0.07) !important;}
+    html:not(.dark) .hover\:bg-white\/5:hover{background:rgba(185,130,60,0.09) !important;}
+    html:not(.dark) .bg-secondary\/5{background:rgba(4,120,87,0.07) !important;}
+    html:not(.dark) .bg-secondary\/10{background:rgba(4,120,87,0.11) !important;}
+    html:not(.dark) .border-secondary\/20{border-color:rgba(4,120,87,0.28) !important;}
+    html:not(.dark) .bg-white\/\[0\.03\]{background:rgba(185,130,60,0.06) !important;}
+    html:not(.dark) .bg-white\/\[0\.02\]{background:rgba(185,130,60,0.05) !important;}
+    html:not(.dark) .text-on-surface-variant\/40{color:rgba(107,56,24,0.45) !important;}
+    html:not(.dark) .text-on-surface-variant\/50{color:rgba(107,56,24,0.55) !important;}
+    html:not(.dark) .text-on-surface-variant\/60{color:rgba(107,56,24,0.65) !important;}
+    html:not(.dark) .text-on-surface-variant\/70{color:rgba(107,56,24,0.75) !important;}
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen liquid-bg overflow-x-hidden pb-32 md:pb-0">
+
+  <!-- Top Nav -->
+  <header class="bg-surface/20 backdrop-blur-xl sticky top-0 z-50 border-b border-white/10 shadow-[0_0_20px_rgba(192,193,255,0.1)] hidden md:block">
+    <div class="flex justify-between items-center px-container-margin py-element-padding max-w-7xl mx-auto">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">account_balance_wallet</span>
+        <span class="font-headline-lg text-headline-lg tracking-tight text-primary">in-hand-salary.com</span>
+      </a>
+      <nav class="flex gap-6 items-center">
+        <a href="index.html" class="font-headline-md text-headline-md text-on-surface-variant/70 hover:text-on-surface hover:bg-white/5 transition-all px-4 py-2 rounded-lg">Home</a>
+        <a href="calculate.html" class="font-headline-md text-headline-md text-on-surface-variant/70 hover:text-on-surface hover:bg-white/5 transition-all px-4 py-2 rounded-lg">Calculate</a>
+        <a href="insights.html" class="font-headline-md text-headline-md text-primary px-4 py-2 rounded-lg bg-white/5">Insights</a>
+        <button onclick="openFeedbackModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-white/5 transition-all" style="font-size:15px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">
+          <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1;">rate_review</span>Feedback
+        </button>
+        <div id="visitor_pill" style="display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:9999px;border:1px solid rgba(192,193,255,0.2);background:rgba(192,193,255,0.08);color:#c0c1ff;font-size:12px;font-family:Geist,sans-serif;font-weight:600;letter-spacing:0.04em;cursor:default;opacity:0;">
+          <span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1;">visibility</span>
+          <span id="visitor_count">—</span>
+          <span style="opacity:0.7;font-weight:400;">visitors</span>
+        </div>
+        <button onclick="toggleTheme()" id="theme_toggle" class="w-9 h-9 rounded-full flex items-center justify-center theme-toggle-btn" title="Toggle theme">
+          <span id="theme_icon" class="material-symbols-outlined" style="font-size:20px;font-variation-settings:'FILL' 1;">light_mode</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="px-container-margin max-w-7xl mx-auto pb-16">
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         PAGE HEADER — Title only
+    ════════════════════════════════════════════════════════════════════ -->
+    <div class="pt-10 mb-16 text-center">
+      <p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-4" id="regime_label">FY 2026-27</p>
+      <h1 class="font-display-xl text-display-xl text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary drop-shadow-[0_0_30px_rgba(192,193,255,0.3)] mb-6">Your Salary Insights</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Complete CTC breakdown, tax analysis, savings potential — all in one place.</p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         BIG NUMBER HERO — full width
+    ════════════════════════════════════════════════════════════════════ -->
+    <div class="glass-panel rounded-xl p-8 relative overflow-hidden group shadow-[0_0_40px_rgba(192,193,255,0.05)] mb-gutter">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-gutter">
+        <div>
+          <span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase mb-3 block">Monthly Net In-Hand (Fixed)</span>
+          <div id="big_net" class="font-display-xl text-[52px] font-extrabold text-white glow-text-secondary leading-none">₹ —</div>
+          <div class="mt-3 flex flex-wrap items-center gap-4">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings:'FILL' 1;">savings</span>
+              <span id="big_annual_fixed" class="font-body-md text-body-md text-secondary">Annual Fixed: ₹ —</span>
+            </span>
+            <span id="big_with_bonus_wrap" class="hidden flex items-center gap-2">
+              <span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings:'FILL' 1;">stars</span>
+              <span id="big_annual_total" class="font-body-md text-body-md text-tertiary">With Bonus: ₹ —</span>
+            </span>
+          </div>
+        </div>
+        <div class="flex gap-8 text-right">
+          <div>
+            <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">In-Hand %</span>
+            <span id="big_pct" class="font-headline-lg text-headline-lg text-primary glow-text-primary">— %</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant block mt-1">of Gross</span>
+          </div>
+          <div>
+            <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Avg Monthly</span>
+            <span id="big_avg" class="font-headline-lg text-headline-lg text-secondary">₹ —</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant block mt-1">incl. bonus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         CTC COMPONENTS + DEDUCTIONS
+    ════════════════════════════════════════════════════════════════════ -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-gutter">
+
+      <!-- CTC Components -->
+      <div class="glass-panel rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-white/5 flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings:'FILL' 1;">account_tree</span>
+          <h2 class="font-headline-md text-[17px] text-on-surface font-semibold">CTC Components</h2>
+          <div class="ml-auto flex gap-6">
+            <span class="font-label-sm text-label-sm text-on-surface-variant text-xs w-20 text-right">Annual</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant/60 text-xs w-20 text-right">Monthly</span>
+          </div>
+        </div>
+        <div id="ctc_rows" class="divide-y divide-white/5 text-sm"></div>
+        <div class="px-5 py-3 bg-white/[0.03] border-t border-white/10 flex items-center">
+          <span class="font-semibold text-on-surface text-sm flex-1">Total CTC</span>
+          <div class="flex gap-6">
+            <span id="ctc_total" class="font-semibold text-primary text-sm w-20 text-right">₹ —</span>
+            <span id="ctc_total_mo" class="font-semibold text-primary/70 text-sm w-20 text-right">₹ —</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deductions -->
+      <div class="glass-panel rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-white/5 flex items-center gap-3">
+          <span class="material-symbols-outlined text-error text-sm" style="font-variation-settings:'FILL' 1;">remove_circle</span>
+          <h2 class="font-headline-md text-[17px] text-on-surface font-semibold">Deductions</h2>
+          <div class="ml-auto flex gap-6">
+            <span class="font-label-sm text-label-sm text-on-surface-variant text-xs w-20 text-right">Annual</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant/60 text-xs w-20 text-right">Monthly</span>
+          </div>
+        </div>
+        <div id="ded_rows" class="divide-y divide-white/5 text-sm"></div>
+        <div class="px-5 py-3 border-t border-white/10 bg-white/[0.02] flex items-center">
+          <span class="font-semibold text-on-surface text-sm flex-1">Total Deductions</span>
+          <div class="flex gap-6">
+            <span id="ded_total" class="font-semibold text-error text-sm w-20 text-right">₹ —</span>
+            <span id="ded_total_mo" class="font-semibold text-error/70 text-sm w-20 text-right">₹ —</span>
+          </div>
+        </div>
+        <div class="px-5 py-3 bg-secondary/5 border-t border-secondary/20 flex items-center rounded-b-xl">
+          <span class="font-semibold text-secondary text-sm flex-1">Net In-Hand</span>
+          <div class="flex gap-6">
+            <span id="ded_net" class="font-semibold text-secondary text-sm w-20 text-right">₹ —</span>
+            <span id="ded_net_mo" class="font-semibold text-secondary/80 text-sm w-20 text-right">₹ —</span>
+          </div>
+        </div>
+        <p class="px-5 py-2 font-label-sm text-[10px] text-on-surface-variant/50 border-t border-white/5">* Employer EPF goes to your PF account — part of CTC but not your bank balance.</p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         DONUT + DISTRIBUTION CHART side by side
+    ════════════════════════════════════════════════════════════════════ -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-gutter">
+
+      <!-- Donut -->
+      <div class="glass-panel rounded-xl p-element-padding flex flex-col items-center justify-center min-h-[300px]">
+        <h2 class="font-headline-md text-[17px] text-on-surface font-semibold w-full mb-4">Pay Split</h2>
+        <div class="relative flex items-center justify-center" style="width:160px;height:160px;">
+          <svg viewBox="0 0 36 36" style="width:160px;height:160px;transform:rotate(-90deg)">
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3.5"/>
+            <circle id="donut_net" cx="18" cy="18" r="15.9" fill="none" stroke="#44e2cd" stroke-width="3.5" stroke-dasharray="0 100" stroke-linecap="round" style="filter:drop-shadow(0 0 4px rgba(68,226,205,0.8));transition:stroke-dasharray 0.8s ease"/>
+            <circle id="donut_tax" cx="18" cy="18" r="15.9" fill="none" stroke="#8083ff" stroke-width="3.5" stroke-dasharray="0 100" stroke-linecap="round" style="filter:drop-shadow(0 0 4px rgba(128,131,255,0.8));transition:stroke-dasharray 0.8s ease"/>
+            <circle id="donut_epf" cx="18" cy="18" r="15.9" fill="none" stroke="#b76dff" stroke-width="3.5" stroke-dasharray="0 100" stroke-linecap="round" style="filter:drop-shadow(0 0 4px rgba(183,109,255,0.5));transition:stroke-dasharray 0.8s ease"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="donut_center_pct" class="font-headline-lg text-headline-lg text-on-surface">—%</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant">net</span>
+          </div>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3 justify-center">
+          <div class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 rounded-full" style="background:#44e2cd;box-shadow:0 0 8px rgba(68,226,205,0.8)"></div><span class="font-label-sm text-[11px] text-on-surface-variant">Net In-Hand</span></div>
+          <div class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 rounded-full" style="background:#8083ff;box-shadow:0 0 8px rgba(128,131,255,0.8)"></div><span class="font-label-sm text-[11px] text-on-surface-variant">Income Tax</span></div>
+          <div class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 rounded-full" style="background:#b76dff;box-shadow:0 0 8px rgba(183,109,255,0.5)"></div><span class="font-label-sm text-[11px] text-on-surface-variant">EPF + Others</span></div>
+        </div>
+      </div>
+
+      <!-- Distribution Chart -->
+      <div class="glass-panel rounded-xl p-element-padding flex flex-col">
+        <h2 class="font-headline-md text-[17px] text-on-surface font-semibold mb-1">CTC Distribution</h2>
+        <p class="font-body-md text-xs text-on-surface-variant mb-4">Annual share of each component.</p>
+        <div class="flex h-7 rounded-lg overflow-hidden gap-px mb-3 flex-shrink-0" id="stack_bar"></div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1.5 mb-4" id="stack_legend"></div>
+        <div class="relative flex-1 min-h-[140px]">
+          <canvas id="dist_chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         12-MONTH SALARY BREAKDOWN WITH BONUS
+    ════════════════════════════════════════════════════════════════════ -->
+    <div class="glass-panel rounded-xl p-element-padding mb-gutter">
+      <h2 class="font-headline-md text-[17px] text-on-surface font-semibold mb-1">Monthly Salary Calendar</h2>
+      <p class="font-body-md text-xs text-on-surface-variant mb-5" id="monthly_table_subtitle">Your take-home month by month (Apr → Mar).</p>
+      <!-- Legend -->
+      <div class="flex items-center gap-5 mb-4">
+        <div class="flex items-center gap-1.5"><div class="w-3 h-3 rounded-sm bg-secondary opacity-80"></div><span class="text-[11px] text-on-surface-variant">Fixed Net</span></div>
+        <div class="flex items-center gap-1.5"><div class="w-3 h-3 rounded-sm bg-tertiary opacity-80"></div><span class="text-[11px] text-on-surface-variant">Bonus</span></div>
+      </div>
+      <!-- Chart -->
+      <div class="relative flex gap-2">
+        <!-- Y-axis -->
+        <div id="cal_yaxis" class="flex flex-col justify-between text-right pr-2 flex-shrink-0" style="width:52px;height:220px;"></div>
+        <!-- Bars area -->
+        <div class="flex-1 relative" style="height:220px;">
+          <div id="cal_gridlines" class="absolute inset-0 pointer-events-none flex flex-col justify-between">
+            <div class="border-t border-white/5 w-full"></div>
+            <div class="border-t border-white/5 w-full"></div>
+            <div class="border-t border-white/5 w-full"></div>
+            <div class="border-t border-white/5 w-full"></div>
+            <div class="border-t border-white/10 w-full"></div>
+          </div>
+          <div id="cal_bars" class="relative flex items-end gap-1 h-full pb-0 border-b border-l border-white/10"></div>
+        </div>
+      </div>
+      <!-- X labels -->
+      <div id="cal_xlabels" class="flex gap-1 mt-1.5" style="padding-left:60px;"></div>
+      <!-- Tooltip -->
+      <div id="cal_tooltip" class="hidden fixed z-50 bg-[#1e1e2e] border border-white/15 rounded-xl p-3 shadow-2xl pointer-events-none text-xs" style="min-width:170px;"></div>
+      <!-- Totals -->
+      <div class="mt-5 pt-3 border-t border-white/10 grid grid-cols-2 gap-4">
+        <div>
+          <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1 text-xs">Annual Fixed Net</span>
+          <span id="tbl_annual_fixed" class="font-headline-md text-headline-md text-on-surface">₹ —</span>
+        </div>
+        <div>
+          <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1 text-xs">Annual Total (incl. Bonus)</span>
+          <span id="tbl_annual_total" class="font-headline-md text-headline-md text-secondary">₹ —</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section divider: Savings & Growth -->
+    <div class="flex items-center gap-4 mt-section-gap mb-gutter">
+      <div class="h-px flex-1" style="background:linear-gradient(to right,transparent,rgba(255,255,255,0.12))"></div>
+      <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest text-xs px-2">Savings &amp; Growth Potential</span>
+      <div class="h-px flex-1" style="background:linear-gradient(to left,transparent,rgba(255,255,255,0.12))"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SAVINGS POTENTIAL + WEALTH VELOCITY side by side
+    ════════════════════════════════════════════════════════════════════ -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-gutter">
+
+      <!-- Savings Potential -->
+      <div class="glass-panel rounded-xl p-element-padding">
+        <h2 class="font-headline-md text-[17px] text-on-surface font-semibold mb-1">Monthly Savings Potential</h2>
+        <p class="font-body-md text-xs text-on-surface-variant mb-5">Cumulative savings over 12 months at 30% savings rate.</p>
+        <div class="flex items-end gap-1.5 h-64 border-b border-l border-white/10 pb-2 pl-2">
+          <div id="bar_container" class="flex items-end gap-1.5 w-full h-full"></div>
+        </div>
+        <div id="bar_labels" class="flex justify-between mt-1.5 px-1"></div>
+        <p class="font-label-sm text-[11px] text-on-surface-variant mt-3" id="savings_note"></p>
+      </div>
+
+      <!-- Wealth Velocity -->
+      <div class="glass-panel rounded-xl p-element-padding">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-headline-md text-[17px] text-on-surface font-semibold">Wealth Velocity</h2>
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">speed</span>
+        </div>
+        <div class="mb-4">
+          <span class="font-label-sm text-[11px] text-on-surface-variant uppercase tracking-widest block mb-1">Annual Net Income</span>
+          <div id="wv_annual" class="font-headline-lg text-headline-lg text-primary glow-text-primary">₹ —</div>
+        </div>
+        <div class="mb-5">
+          <span class="font-label-sm text-[11px] text-on-surface-variant uppercase tracking-widest block mb-1">Annual Wealth Accumulation</span>
+          <div id="wv_savings" class="font-headline-lg text-headline-lg text-secondary">₹ —</div>
+          <p id="wv_savings_note" class="font-label-sm text-[11px] text-on-surface-variant mt-1"></p>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <span class="font-label-sm text-[11px] text-on-surface">3-Month Emergency Fund</span>
+              <span id="prog1_pct" class="font-label-sm text-[11px] text-secondary">—</span>
+            </div>
+            <div class="h-2.5 w-full bg-surface-container-low/50 rounded-full overflow-hidden border border-white/5">
+              <div id="prog1_bar" class="h-full bg-secondary rounded-full shadow-[0_0_15px_rgba(68,226,205,0.6)] transition-all duration-700" style="width:0%"></div>
+            </div>
+            <p id="prog1_note" class="font-label-sm text-[11px] text-on-surface-variant mt-1"></p>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <span class="font-label-sm text-[11px] text-on-surface">Annual EPF + VPF (Total PF)</span>
+              <span id="prog2_pct" class="font-label-sm text-[11px] text-primary">—</span>
+            </div>
+            <div class="h-2.5 w-full bg-surface-container-low/50 rounded-full overflow-hidden border border-white/5">
+              <div id="prog2_bar" class="h-full bg-primary rounded-full shadow-[0_0_15px_rgba(192,193,255,0.6)] transition-all duration-700" style="width:0%"></div>
+            </div>
+            <p id="prog2_note" class="font-label-sm text-[11px] text-on-surface-variant mt-1"></p>
+          </div>
+          <div id="prog3_row" class="hidden">
+            <div class="flex justify-between mb-1.5">
+              <span class="font-label-sm text-[11px] text-on-surface">Annual NPS Corpus</span>
+              <span id="prog3_pct" class="font-label-sm text-[11px] text-tertiary">—</span>
+            </div>
+            <div class="h-2.5 w-full bg-surface-container-low/50 rounded-full overflow-hidden border border-white/5">
+              <div id="prog3_bar" class="h-full bg-tertiary rounded-full shadow-[0_0_15px_rgba(221,183,255,0.6)] transition-all duration-700" style="width:0%"></div>
+            </div>
+            <p id="prog3_note" class="font-label-sm text-[11px] text-on-surface-variant mt-1"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section divider: Tax -->
+    <div class="flex items-center gap-4 mt-section-gap mb-gutter">
+      <div class="h-px flex-1" style="background:linear-gradient(to right,transparent,rgba(255,255,255,0.12))"></div>
+      <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest text-xs px-2">Tax Analysis</span>
+      <div class="h-px flex-1" style="background:linear-gradient(to left,transparent,rgba(255,255,255,0.12))"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         TAX COMPUTATION TABLE — full width
+    ════════════════════════════════════════════════════════════════════ -->
+    <div class="glass-panel rounded-xl overflow-hidden mb-gutter">
+      <div class="px-6 py-4 border-b border-white/5 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary" style="font-size:18px;font-variation-settings:'FILL' 1;">receipt_long</span>
+        <div>
+          <h2 id="tax_comp_title" class="font-headline-md text-[17px] text-on-surface font-semibold">Income Tax Computation</h2>
+          <p class="text-[11px] text-on-surface-variant mt-0.5">Step-by-step calculation · FY 2026-27</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/10">
+              <th class="text-left px-6 py-3 text-on-surface-variant text-[11px] font-semibold uppercase tracking-wider">Description</th>
+              <th class="text-right px-4 py-3 text-on-surface-variant text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap w-36">Annual</th>
+              <th class="text-right px-6 py-3 text-on-surface-variant text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap w-28">Monthly</th>
+            </tr>
+          </thead>
+          <tbody id="tax_comp_body" class="divide-y divide-white/[0.04]"></tbody>
+        </table>
+      </div>
+      <!-- Monthly TDS footer -->
+      <div class="px-6 py-4 border-t border-primary/20 flex items-center justify-between rounded-b-xl" style="background:rgba(192,193,255,0.06);">
+        <div>
+          <span class="text-primary font-bold text-sm">Monthly TDS Deduction</span>
+          <span class="text-on-surface-variant text-xs ml-2">spread equally across 12 months</span>
+        </div>
+        <span id="tax_monthly_tds" class="text-primary font-extrabold text-xl">₹ —</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         TAX SLABS + TAX OPTIMIZATION side by side
+    ════════════════════════════════════════════════════════════════════ -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-section-gap">
+
+      <!-- Tax Slab Details -->
+      <div class="glass-panel rounded-xl p-6">
+        <h2 class="font-headline-md text-[17px] text-on-surface font-semibold flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings:'FILL' 1;">gavel</span>
+          Tax Slab Applied
+        </h2>
+        <div id="slab_info" class="space-y-1"></div>
+        <div id="taxable_note" class="mt-4 p-3 rounded-lg bg-surface-container-low/50 border border-white/5">
+          <p class="font-body-md text-xs text-on-surface-variant"></p>
+        </div>
+        <div class="mt-4 p-3 rounded-lg border border-white/5 bg-white/[0.02]">
+          <p class="font-body-md text-xs text-on-surface-variant leading-relaxed">
+            FY 2026-27: New regime uses ₹75K std deduction, 87A rebate ≤₹12L. Old regime: ₹50K deduction, 80C/80CCD available. 4% Health &amp; Education Cess on tax.
+            <strong class="text-on-surface"> Consult a CA for precise computation.</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Tax Optimization -->
+      <div class="glass-panel rounded-xl p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="material-symbols-outlined text-tertiary text-sm">lightbulb</span>
+          <h2 class="font-headline-md text-[17px] text-on-surface font-semibold">Tax Optimization</h2>
+        </div>
+        <p class="font-body-md text-xs text-on-surface-variant mb-4">Potential savings via old regime deductions.</p>
+        <div id="tax_tips" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         CLOSING SECTION — Feedback + Navigation
+    ════════════════════════════════════════════════════════════════════ -->
+    <div class="flex items-center gap-4 mt-section-gap mb-gutter">
+      <div class="h-px flex-1" style="background:linear-gradient(to right,transparent,rgba(255,255,255,0.12))"></div>
+      <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest text-xs px-2">Share Your Feedback</span>
+      <div class="h-px flex-1" style="background:linear-gradient(to left,transparent,rgba(255,255,255,0.12))"></div>
+    </div>
+
+    <div class="glass-panel rounded-xl p-6 md:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+
+        <!-- Navigation -->
+        <div class="flex flex-col gap-4">
+          <div>
+            <h2 class="font-headline-md text-[18px] text-on-surface font-semibold mb-1">What's next?</h2>
+            <p class="font-body-md text-xs text-on-surface-variant">Tweak your inputs or head back home.</p>
+          </div>
+          <a href="calculate.html"
+            class="liquid-btn flex items-center gap-3 px-6 py-4 rounded-xl text-white font-semibold">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">calculate</span>
+            <div class="text-left">
+              <div class="text-sm font-bold">Adjust Inputs</div>
+              <div class="text-xs opacity-75 font-normal">Change CTC, regime, deductions</div>
+            </div>
+            <span class="material-symbols-outlined ml-auto opacity-60" style="font-size:18px;">arrow_forward</span>
+          </a>
+          <a href="index.html"
+            class="glass-panel flex items-center gap-3 px-6 py-4 rounded-xl text-on-surface hover:bg-white/5 transition-colors border border-white/10">
+            <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">home</span>
+            <div class="text-left">
+              <div class="text-sm font-bold text-on-surface">Go to Home</div>
+              <div class="text-xs text-on-surface-variant font-normal">Back to the landing page</div>
+            </div>
+            <span class="material-symbols-outlined ml-auto text-on-surface-variant" style="font-size:18px;">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Feedback form -->
+        <div class="flex flex-col gap-4 md:pl-8 md:border-l border-white/10">
+          <div>
+            <h2 class="font-headline-md text-[18px] text-on-surface font-semibold mb-1">How accurate is this?</h2>
+            <p class="font-body-md text-xs text-on-surface-variant">Your input helps us improve the calculator for everyone.</p>
+          </div>
+          <div class="flex gap-3" id="reaction_btns">
+            <button class="reaction-btn flex-1 py-3 rounded-xl flex flex-col items-center gap-2" onclick="react('accurate', this)">
+              <span class="material-symbols-outlined text-secondary" style="font-size:26px;font-variation-settings:'FILL' 1;">sentiment_very_satisfied</span>
+              <span class="font-label-sm text-on-surface-variant text-[11px]">Spot On</span>
+            </button>
+            <button class="reaction-btn flex-1 py-3 rounded-xl flex flex-col items-center gap-2" onclick="react('close', this)">
+              <span class="material-symbols-outlined text-primary" style="font-size:26px;font-variation-settings:'FILL' 1;">sentiment_neutral</span>
+              <span class="font-label-sm text-on-surface-variant text-[11px]">Close</span>
+            </button>
+            <button class="reaction-btn flex-1 py-3 rounded-xl flex flex-col items-center gap-2" onclick="react('wrong', this)">
+              <span class="material-symbols-outlined text-error" style="font-size:26px;font-variation-settings:'FILL' 1;">sentiment_dissatisfied</span>
+              <span class="font-label-sm text-on-surface-variant text-[11px]">Way Off</span>
+            </button>
+          </div>
+          <p id="reaction_thanks" class="font-label-sm text-[11px] text-secondary hidden">✓ Thanks for rating!</p>
+          <div id="fb_form" class="flex flex-col gap-3">
+            <textarea id="fb_details" class="field" rows="3" placeholder="What seems off, or what you'd like improved…"></textarea>
+            <button onclick="submitFeedback()" id="fb_submit_btn" class="liquid-btn w-full text-white text-sm font-semibold py-3 rounded-full flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined" style="font-size:16px;">send</span> Submit Anonymous Feedback
+            </button>
+            <div id="fb_success" class="hidden text-center py-1">
+              <p class="text-sm text-secondary">✓ Received — thank you!</p>
+            </div>
+            <div id="fb_error" class="hidden text-xs text-error text-center pt-1"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bg-surface/30 backdrop-blur-2xl fixed bottom-0 w-full z-50 rounded-t-lg border-t border-white/20 shadow-[0_-8px_32px_rgba(0,0,0,0.3)] md:hidden">
+    <div class="flex justify-around items-center px-4 pb-6 pt-2">
+      <a href="index.html" class="flex flex-col items-center gap-1 text-on-surface-variant/60 hover:text-secondary px-4 py-1 transition-colors">
+        <span class="material-symbols-outlined">home</span>
+        <span class="font-label-sm text-label-sm">Home</span>
+      </a>
+      <a href="calculate.html" class="flex flex-col items-center gap-1 text-on-surface-variant/60 hover:text-secondary px-4 py-1 transition-colors">
+        <span class="material-symbols-outlined">calculate</span>
+        <span class="font-label-sm text-label-sm">Calculate</span>
+      </a>
+      <a href="insights.html" class="flex flex-col items-center gap-1 bg-secondary/20 text-secondary shadow-[0_0_15px_rgba(68,226,205,0.3)] rounded-xl px-4 py-1">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">insights</span>
+        <span class="font-label-sm text-label-sm">Insights</span>
+      </a>
+      <button onclick="openFeedbackModal()" class="flex flex-col items-center gap-1 text-on-surface-variant/60 hover:text-secondary px-4 py-1 transition-colors">
+        <span class="material-symbols-outlined">feedback</span>
+        <span class="font-label-sm text-label-sm">Feedback</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-lowest/50 backdrop-blur-md border-t border-outline-variant/20 w-full">
+    <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left px-container-margin py-[32px] gap-4 max-w-7xl mx-auto pb-24 md:py-[32px]">
+        <div class="flex md:hidden items-center gap-1.5 text-xs text-on-surface-variant/70">
+          <span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1;color:#c0c1ff;">visibility</span>
+          <span id="mobile_visitor_count" style="font-size:11px;font-family:Geist,sans-serif;font-weight:700;color:#c0c1ff;letter-spacing:0.03em;">—</span>
+          <span style="font-size:11px;">visitors</span>
+        </div>
+              <span class="font-body-md text-body-md text-on-surface-variant">© 2026 Sarfaraz Shaikh · in-hand-salary.com</span>
+      <div class="flex gap-6">
+        <a href="privacy.html" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Privacy</a>
+        <a href="terms.html" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Terms</a>
+        <a href="disclaimer.html" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    let _ihsReaction = null;
+
+    const SLABS = {
+      new: [[0,400000,0],[400000,800000,5],[800000,1200000,10],[1200000,1600000,15],[1600000,2000000,20],[2000000,2400000,25],[2400000,Infinity,30]],
+      old: [[0,250000,0],[250000,500000,5],[500000,1000000,20],[1000000,Infinity,30]]
+    };
+
+    // ── Feedback ───────────────────────────────────────────────────────────
+    async function react(type, btn) {
+      document.querySelectorAll('#reaction_btns .reaction-btn').forEach(b => b.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+      document.getElementById('reaction_thanks').classList.remove('hidden');
+      _ihsReaction = type;
+      const result = JSON.parse(localStorage.getItem('ihs_result') || '{}');
+      fetch('/.netlify/functions/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ How_Accurate: type })
+      }).catch(() => {});
+    }
+
+    async function submitFeedback() {
+      const details = document.getElementById('fb_details').value.trim();
+      const btn = document.getElementById('fb_submit_btn');
+      const errEl = document.getElementById('fb_error');
+      if (btn) { btn.disabled = true; btn.innerHTML = 'Sending…'; }
+      if (errEl) errEl.classList.add('hidden');
+      let statusCode = null;
+      try {
+        const res = await fetch('/.netlify/functions/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ How_Accurate: _ihsReaction || null, feedback: details || null })
+        });
+        statusCode = res.status;
+        if (!res.ok) throw new Error(`Server returned ${res.status}`);
+      } catch(e) {
+        console.error('feedback error:', e.message);
+        if (errEl) { errEl.textContent = `Couldn't send feedback (${statusCode || 'network error'}). Please try again.`; errEl.classList.remove('hidden'); }
+        if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;">send</span> Submit Anonymous Feedback'; }
+        return;
+      }
+      document.getElementById('fb_success').classList.remove('hidden');
+      ['fb_details'].forEach(id => { const el = document.getElementById(id); if(el) el.disabled = true; });
+      if (btn) { btn.style.display = 'none'; }
+    }
+
+    // ── Theme ──────────────────────────────────────────────────────────────
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('ihs_theme', isDark ? 'dark' : 'light');
+      const icon = document.getElementById('theme_icon');
+      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      const mobIcon = document.getElementById('mob_theme_icon');
+      if (mobIcon) mobIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+
+    // ── Visitor counter ────────────────────────────────────────────────────
+    (function() {
+      async function initCounter() {
+        try {
+          const increment = !sessionStorage.getItem('ihs_visited');
+          const res = await fetch('/api/analytics', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ page: 'in-hand-salary', increment })
+          });
+          if (increment) sessionStorage.setItem('ihs_visited', 'true');
+          const data = await res.json();
+          if (data.view_count != null) {
+            const count = Number(data.view_count).toLocaleString('en-IN');
+            const el = document.getElementById('visitor_count'); if (el) el.textContent = count;
+            const mel = document.getElementById('mobile_visitor_count'); if (mel) mel.textContent = count;
+            const pill = document.getElementById('visitor_pill'); if (pill) pill.style.opacity = '1';
+          }
+        } catch(e) {}
+      }
+      window.addEventListener('DOMContentLoaded', initCounter);
+    })();
+
+    // ── Renderers ──────────────────────────────────────────────────────────
+
+    function renderDonut(netPct, taxPct, otherPct) {
+      const circ = 100;
+      function setArc(el, pct, off) { el.style.strokeDasharray = `${pct} ${circ-pct}`; el.style.strokeDashoffset = -off; }
+      setTimeout(() => {
+        setArc(document.getElementById('donut_net'), netPct, 0);
+        setArc(document.getElementById('donut_tax'), taxPct, netPct);
+        setArc(document.getElementById('donut_epf'), otherPct, netPct + taxPct);
+      }, 100);
+      document.getElementById('donut_center_pct').textContent = Math.round(netPct) + '%';
+    }
+
+    function renderCtcAndDeductions(r) {
+      const specialAllowance = Math.max(0, r.fixedSalary - r.basic - (r.hra||0) - (r.allowances||0) - (r.employerEpf||0));
+
+      // CTC items: monthly = annual/12 except bonus (lump sum → show —)
+      const ctcItems = [
+        { label: 'Basic Salary',      val: r.basic,          mo: r.basic/12,          color: 'text-on-surface' },
+        { label: 'HRA',               val: r.hra,            mo: r.hra/12,            color: 'text-on-surface',         skip: !r.hra },
+        { label: 'Special Allowance', val: specialAllowance, mo: specialAllowance/12,  color: 'text-on-surface',         skip: specialAllowance < 100 },
+        { label: 'Custom Allowances', val: r.allowances,     mo: r.allowances/12,     color: 'text-on-surface',         skip: !r.allowances },
+        { label: 'Employer EPF *',    val: r.employerEpf,    mo: r.mEmployerEpf,      color: 'text-tertiary',           skip: !r.employerEpf },
+        { label: 'Variable Bonus',    val: r.effectiveBonus, mo: null,                color: 'text-tertiary',           skip: !r.effectiveBonus },
+        { label: 'Medical Insurance', val: r.medInsurance,   mo: null,                color: 'text-on-surface-variant', skip: !r.medInsurance },
+        { label: 'Gratuity',          val: r.gratuity,       mo: r.gratuity/12,       color: 'text-on-surface-variant', skip: !r.gratuity },
+      ];
+      document.getElementById('ctc_rows').innerHTML = ctcItems.filter(i => !i.skip).map(i => `
+        <div class="px-5 py-2.5 flex items-center hover:bg-white/[0.03] transition-colors">
+          <span class="text-on-surface-variant text-xs flex-1">${i.label}</span>
+          <span class="${i.color} font-semibold text-xs w-20 text-right">${fmt(i.val)}</span>
+          <span class="${i.color} font-semibold text-xs w-20 text-right opacity-60">${i.mo != null ? fmt(i.mo) : '<span class=\'text-on-surface-variant/40\'>—</span>'}</span>
+        </div>`).join('');
+      document.getElementById('ctc_total').textContent    = fmt(r.ctc);
+      document.getElementById('ctc_total_mo').textContent = fmt(r.ctc / 12);
+
+      // Deductions: use precise monthly values from result where available
+      const dedItems = [
+        { label: 'Employee EPF (to PF)',   val: r.employeeEpf, mo: r.mEmployeeEpf,        color: 'text-error', skip: !r.employeeEpf },
+        { label: 'Employer EPF (to PF) *', val: r.employerEpf, mo: r.mEmployerEpf,        color: 'text-error', skip: !r.employerEpf },
+        { label: 'Professional Tax',       val: r.pt,          mo: r.mPT,                 color: 'text-error', skip: !r.pt },
+        { label: 'Income Tax (TDS)',       val: r.totalTax,    mo: r.mTax,                color: 'text-error' },
+        { label: 'NPS Contribution',       val: r.nps,         mo: r.mNPS,                color: 'text-error', skip: !r.nps },
+        { label: 'VPF (Voluntary PF)',     val: r.vpf,         mo: r.mVPF,                color: 'text-error', skip: !r.vpf },
+        { label: 'Medical Insurance',      val: r.medInsurance,mo: null,                   color: 'text-error', skip: !r.medInsurance },
+        { label: 'Gratuity',              val: r.gratuity,    mo: r.gratuity/12,          color: 'text-error', skip: !r.gratuity },
+      ];
+      const totalDed   = dedItems.filter(i=>!i.skip).reduce((s,i)=>s+i.val, 0);
+      const totalDedMo = dedItems.filter(i=>!i.skip).reduce((s,i)=>s+(i.mo||0), 0);
+      const annualNet  = r.mNet * 12 + (r.effectiveBonus || 0);
+
+      document.getElementById('ded_rows').innerHTML = dedItems.filter(i => !i.skip).map(i => `
+        <div class="px-5 py-2.5 flex items-center hover:bg-white/[0.03] transition-colors">
+          <span class="text-on-surface-variant text-xs flex-1">${i.label}</span>
+          <span class="${i.color} font-semibold text-xs w-20 text-right">−${fmt(i.val)}</span>
+          <span class="${i.color} font-semibold text-xs w-20 text-right opacity-60">−${fmt(i.mo||0)}</span>
+        </div>`).join('');
+      document.getElementById('ded_total').textContent    = '−' + fmt(totalDed);
+      document.getElementById('ded_total_mo').textContent = '−' + fmt(totalDedMo);
+      document.getElementById('ded_net').textContent      = fmt(annualNet);
+      document.getElementById('ded_net_mo').textContent   = fmt(r.mNet);
+    }
+
+    function renderMonthlyTable(r) {
+      if (!r.months12 || !r.months12.length) return;
+      let annualFixed = 0, annualTotal = 0;
+      r.months12.forEach(m => { annualFixed += m.fixedNet; annualTotal += m.totalNet; });
+      document.getElementById('tbl_annual_fixed').textContent = fmt(annualFixed);
+      document.getElementById('tbl_annual_total').textContent = fmt(annualTotal);
+      if (r.effectiveBonus > 0) {
+        const fLabel = { yearly:'yearly', halfyearly:'twice a year', quarterly:'every quarter' }[r.bonusFreq] || '';
+        document.getElementById('monthly_table_subtitle').textContent =
+          `Bonus of ${fmt(r.effectiveBonus)}/yr paid ${fLabel}. Bonus months glow purple.`;
+      }
+
+      // Chart setup
+      const maxVal = Math.max(...r.months12.map(m => m.totalNet)) * 1.08;
+      const chartH = 220;
+      const barsEl = document.getElementById('cal_bars');
+      const yAxis  = document.getElementById('cal_yaxis');
+      const xlabEl = document.getElementById('cal_xlabels');
+      const tip    = document.getElementById('cal_tooltip');
+      barsEl.innerHTML = ''; yAxis.innerHTML = ''; xlabEl.innerHTML = '';
+
+      // Y-axis labels (5 levels)
+      for (let i = 4; i >= 0; i--) {
+        const val = (maxVal / 4) * i;
+        const lbl = document.createElement('div');
+        lbl.className = 'text-[10px] text-on-surface-variant leading-none';
+        lbl.textContent = val === 0 ? '0' : (val >= 100000 ? (val/100000).toFixed(1)+'L' : (val/1000).toFixed(0)+'K');
+        yAxis.appendChild(lbl);
+      }
+
+      // Bars
+      r.months12.forEach((m, idx) => {
+        const fixedPct  = Math.round((m.fixedNet / maxVal) * 100);
+        const bonusPct  = m.isBonus ? Math.round((m.bonus / maxVal) * 100) : 0;
+        const totalPct  = fixedPct + bonusPct;
+
+        const col = document.createElement('div');
+        col.className = 'flex-1 flex flex-col justify-end items-stretch cursor-pointer group relative';
+        col.style.height = '100%';
+
+        // Stacked bar wrapper
+        const stack = document.createElement('div');
+        stack.className = 'flex flex-col justify-end rounded-t overflow-hidden transition-all duration-300 group-hover:brightness-110';
+        stack.style.height = '0%';
+        stack.style.transition = 'height 0.5s ease';
+
+        if (m.isBonus) {
+          const bonusSeg = document.createElement('div');
+          bonusSeg.style.cssText = `height:${Math.round((m.bonus/(m.fixedNet+m.bonus))*100)}%;background:rgba(221,183,255,0.85);box-shadow:0 0 8px rgba(221,183,255,0.4);`;
+          stack.appendChild(bonusSeg);
+        }
+        const fixedSeg = document.createElement('div');
+        fixedSeg.style.cssText = `flex:1;background:${m.isBonus ? 'rgba(68,226,205,0.6)' : 'rgba(68,226,205,0.75)'};`;
+        stack.appendChild(fixedSeg);
+        col.appendChild(stack);
+
+        // Bonus dot indicator
+        if (m.isBonus) {
+          const dot = document.createElement('div');
+          dot.className = 'absolute -top-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-tertiary shadow-[0_0_6px_rgba(221,183,255,0.8)]';
+          col.appendChild(dot);
+        }
+
+        // Tooltip content builder
+        const tipHTML = `
+          <div class="font-semibold text-on-surface mb-2">${m.name}${m.isBonus ? ' <span class="text-[9px] bg-tertiary/20 text-tertiary px-1.5 py-0.5 rounded-full ml-1">Bonus</span>' : ''}</div>
+          <div class="flex justify-between gap-6 text-on-surface-variant"><span>Fixed Net</span><span class="text-secondary font-semibold">${fmt(m.fixedNet)}</span></div>
+          ${m.isBonus ? `<div class="flex justify-between gap-6 text-on-surface-variant"><span>Bonus</span><span class="text-tertiary font-semibold">+${fmt(m.bonus)}</span></div>` : ''}
+          <div class="flex justify-between gap-6 mt-1 pt-1 border-t border-white/10"><span class="text-on-surface-variant">Total In-Hand</span><span class="${m.isBonus ? 'text-tertiary' : 'text-secondary'} font-bold">${fmt(m.totalNet)}</span></div>`;
+        const showTip = (x, y) => {
+          tip.innerHTML = tipHTML;
+          tip.classList.remove('hidden');
+          tip.style.left = Math.min(x + 12, window.innerWidth - 185) + 'px';
+          tip.style.top  = Math.min(y - 10, window.innerHeight - 130) + 'px';
+        };
+        // Desktop hover
+        col.addEventListener('mouseenter', (e) => showTip(e.clientX, e.clientY));
+        col.addEventListener('mousemove',  (e) => showTip(e.clientX, e.clientY));
+        col.addEventListener('mouseleave', () => tip.classList.add('hidden'));
+        // Mobile touch — tap to show, auto-hide after 2s
+        col.addEventListener('touchstart', (e) => {
+          const t = e.touches[0];
+          showTip(t.clientX, t.clientY - 50);
+          clearTimeout(tip._hideTimer);
+          tip._hideTimer = setTimeout(() => tip.classList.add('hidden'), 2000);
+        }, { passive: true });
+
+        barsEl.appendChild(col);
+
+        // Animate bar height after paint
+        setTimeout(() => { stack.style.height = totalPct + '%'; }, 80 + idx * 45);
+
+        // X label
+        const lbl = document.createElement('div');
+        lbl.className = `flex-1 text-center text-[10px] ${m.isBonus ? 'text-tertiary font-semibold' : 'text-on-surface-variant'}`;
+        lbl.textContent = m.name.slice(0, 3);
+        xlabEl.appendChild(lbl);
+      });
+    }
+
+    function renderBars(monthlySavings) {
+      const container = document.getElementById('bar_container');
+      const labels = document.getElementById('bar_labels');
+      container.innerHTML = ''; labels.innerHTML = '';
+      const months = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'];
+      const maxVal = monthlySavings * 12;
+      months.forEach((m, i) => {
+        const cumulative = monthlySavings * (i + 1);
+        const heightPct = Math.round((cumulative / maxVal) * 100);
+        const opacity = 0.3 + (0.7 * (i + 1) / 12);
+        const bar = document.createElement('div');
+        bar.className = 'flex-1 rounded-t-sm bar relative group cursor-default';
+        bar.style.cssText = `height:0%;background:rgba(68,226,205,${opacity});`;
+        const tip = document.createElement('span');
+        tip.className = 'absolute -top-6 left-1/2 -translate-x-1/2 text-secondary whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity text-[10px] font-semibold pointer-events-none';
+        tip.textContent = fmt(cumulative);
+        bar.appendChild(tip);
+        // Touch support — tap to reveal label
+        bar.addEventListener('touchstart', () => {
+          tip.classList.add('opacity-100'); tip.classList.remove('opacity-0');
+          clearTimeout(bar._t);
+          bar._t = setTimeout(() => { tip.classList.remove('opacity-100'); tip.classList.add('opacity-0'); }, 1800);
+        }, { passive: true });
+        container.appendChild(bar);
+        if (i % 3 === 0 || i === 11) {
+          const lbl = document.createElement('span');
+          lbl.className = 'text-on-surface-variant text-[10px]';
+          lbl.textContent = m;
+          labels.appendChild(lbl);
+        } else { labels.appendChild(document.createElement('span')); }
+        setTimeout(() => { bar.style.height = heightPct + '%'; }, 150 + i * 40);
+      });
+    }
+
+    let distChartInstance = null;
+    function renderDistributionChart(r) {
+      const segments = [
+        { label:'Net In-Hand',    annual: r.mNet*12,           color:'#44e2cd', glow:'rgba(68,226,205,0.6)',  bg:'rgba(68,226,205,0.75)'  },
+        { label:'Bonus',          annual: r.effectiveBonus||0, color:'#ddb7ff', glow:'rgba(221,183,255,0.6)', bg:'rgba(221,183,255,0.75)' },
+        { label:'Income Tax',     annual: r.totalTax,          color:'#8083ff', glow:'rgba(128,131,255,0.6)', bg:'rgba(128,131,255,0.75)' },
+        { label:'EPF (Employee)', annual: r.employeeEpf,       color:'#b76dff', glow:'rgba(183,109,255,0.5)', bg:'rgba(183,109,255,0.75)' },
+        { label:'EPF (Employer)', annual: r.employerEpf,       color:'#9b50e5', glow:'rgba(155,80,229,0.45)', bg:'rgba(155,80,229,0.7)'   },
+        { label:'NPS',            annual: r.nps,               color:'#3cddc7', glow:'rgba(60,221,199,0.5)',  bg:'rgba(60,221,199,0.7)'   },
+        { label:'Prof. Tax',      annual: r.pt,                color:'#ffd166', glow:'rgba(255,209,102,0.5)', bg:'rgba(255,209,102,0.7)'  },
+      ].filter(s => s.annual > 0);
+      const total = segments.reduce((s,x) => s+x.annual, 0);
+      const stackBar = document.getElementById('stack_bar');
+      stackBar.innerHTML = '';
+      segments.forEach(s => {
+        const pct = (s.annual/total)*100;
+        const seg = document.createElement('div');
+        seg.style.cssText = `width:0%;background:${s.color};box-shadow:0 0 8px ${s.glow};transition:width 0.9s cubic-bezier(0.34,1.1,0.64,1);cursor:default;`;
+        seg.title = `${s.label}: ${fmt(s.annual)} (${pct.toFixed(1)}%)`;
+        stackBar.appendChild(seg);
+        requestAnimationFrame(() => setTimeout(() => { seg.style.width = pct + '%'; }, 80));
+      });
+      document.getElementById('stack_legend').innerHTML = segments.map(s =>
+        `<div class="flex items-center gap-1.5">
+           <div class="w-2 h-2 rounded-full flex-shrink-0" style="background:${s.color};box-shadow:0 0 5px ${s.glow}"></div>
+           <span class="text-on-surface-variant text-[11px]">${s.label} <span class="text-on-surface">${fmt(s.annual)}</span></span>
+         </div>`).join('');
+      const ctx = document.getElementById('dist_chart').getContext('2d');
+      if (distChartInstance) distChartInstance.destroy();
+      Chart.defaults.color = '#c7c4d7'; Chart.defaults.font.family = 'Geist,sans-serif'; Chart.defaults.font.size = 10;
+      distChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: segments.map(s=>s.label), datasets:[{ data: segments.map(s=>s.annual), backgroundColor: segments.map(s=>s.bg), borderColor: segments.map(s=>s.color), borderWidth:1.5, borderRadius:5, borderSkipped:false }] },
+        options: { responsive:true, maintainAspectRatio:false, animation:{duration:900,easing:'easeOutQuart'}, plugins:{legend:{display:false}, tooltip:{backgroundColor:'rgba(11,19,38,0.95)',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,padding:10, callbacks:{label:c=>` ${fmt(c.parsed.y)} (${((c.parsed.y/total)*100).toFixed(1)}%)`}}},
+          scales:{ x:{grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,255,255,0.08)'},ticks:{color:'#908fa0',maxRotation:0,font:{size:9}}}, y:{grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,255,255,0.08)',dash:[3,3]},ticks:{color:'#908fa0',font:{size:9},callback:v=>'₹'+(v>=100000?(v/100000).toFixed(1)+'L':(v/1000).toFixed(0)+'K')}} } }
+      });
+    }
+
+    function renderTaxComputation(r) {
+      const regime  = r.regime;
+      const slabs   = SLABS[regime];
+      const taxable = r.taxable;
+      // Guard: r.cfg may be absent in data saved before cfg was added to calcSalary()
+      const stdDed  = r.cfg ? r.cfg.stdDeduction : (regime === 'new' ? 75000 : 50000);
+
+      // Replicate the exact deductions from calculate.html:
+      // New regime: only standard deduction applies
+      // Old regime: std deduction + 80C (EPF+VPF, capped ₹1.5L)
+      //           + 80CCD(1B) NPS (capped ₹50K) + Professional Tax
+      const ded80c   = regime === 'old' ? Math.min((r.employeeEpf || 0) + (r.vpf || 0), 150000) : 0;
+      const ded80ccd = regime === 'old' ? Math.min(r.nps || 0, 50000) : 0;
+      const dedPT    = regime === 'old' ? (r.pt || 0) : 0;
+
+      // Gross taxable salary = taxable income BEFORE all deductions
+      // (employer EPF and gratuity already excluded by calculate.html)
+      const grossForTax = taxable + stdDed + ded80c + ded80ccd + dedPT;
+
+      const rebateLimit = regime === 'new' ? 1200000 : 500000;
+      const hasRebate   = taxable <= rebateLimit;
+
+      // Slab-wise tax computation
+      const fmtL = v => {
+        if (v === 0) return '\u20b90';
+        const L = v / 100000;
+        return '\u20b9' + (Number.isInteger(L) ? L.toFixed(0) : L.toFixed(1)) + 'L';
+      };
+      let grossTax = 0;
+      const slabRows = [];
+      slabs.forEach(([lo, hi, rate]) => {
+        if (taxable <= lo) return;
+        const slabTop = hi === Infinity ? taxable : Math.min(taxable, hi);
+        const slabAmt = slabTop - lo;
+        const slabTax = Math.round(slabAmt * rate / 100);
+        grossTax += slabTax;
+        const range = hi === Infinity ? `Above ${fmtL(lo)}` : `${fmtL(lo)} \u2013 ${fmtL(hi)}`;
+        slabRows.push({ range, rate, slabAmt, slabTax });
+      });
+
+      const rebateAmt      = hasRebate ? (regime === 'new' ? grossTax : Math.min(grossTax, 12500)) : 0;
+      const taxAfterRebate = Math.max(0, grossTax - rebateAmt);
+      const cessAmt        = Math.round(taxAfterRebate * 0.04);
+      const finalTax       = r.totalTax;
+      const finalMonthly   = r.mTax;
+
+      document.getElementById('tax_comp_title').textContent =
+        `Income Tax Computation \u00b7 ${regime === 'new' ? 'New' : 'Old'} Regime`;
+      document.getElementById('tax_monthly_tds').textContent = fmt(finalMonthly);
+
+      // HTML builders
+      const sec = label =>
+        `<tr class="section-header"><td colspan="3">${label}</td></tr>`;
+
+      const divRow = () =>
+        `<tr><td colspan="3" style="padding:0 24px;"><div style="height:1px;background:rgba(255,255,255,0.07)"></div></td></tr>`;
+
+      const nil = `<span class="text-on-surface-variant/30">\u2014</span>`;
+      const dedAmt = v => `<span class="text-secondary font-semibold">\u2212${fmt(v)}</span>`;
+
+      const dataRow = (label, annualHtml, monthlyHtml, indent = false) =>
+        `<tr class="hover:bg-white/[0.02] transition-colors">
+          <td class="py-2.5 pr-4 ${indent ? 'pl-12' : 'pl-6'} text-xs text-on-surface-variant">${label}</td>
+          <td class="py-2.5 px-4 text-right text-xs whitespace-nowrap">${annualHtml}</td>
+          <td class="py-2.5 pl-4 pr-6 text-right text-xs whitespace-nowrap">${monthlyHtml}</td>
+        </tr>`;
+
+      let html = '';
+
+      // Step 1: Taxable Income
+      html += sec('Step 1 \u2014 Taxable Income');
+      html += dataRow(
+        'Gross Taxable Salary <span style="font-size:10px;opacity:0.5;font-weight:400;">(excl. employer EPF &amp; gratuity)</span>',
+        `<span class="font-semibold text-on-surface">${fmt(grossForTax)}</span>`,
+        `<span class="text-on-surface-variant/60">${fmt(grossForTax / 12)}</span>`
+      );
+      html += dataRow(
+        `(\u2212) Standard Deduction <span style="font-size:10px;opacity:0.5;">${regime === 'new' ? '\u00b7 New Regime' : '\u00b7 Sec 16(ia) Old Regime'}</span>`,
+        dedAmt(stdDed), nil, true
+      );
+      if (ded80c > 0) {
+        const capNote = ((r.employeeEpf || 0) + (r.vpf || 0)) > 150000
+          ? ' <span style="font-size:10px;opacity:0.5;">(capped at \u20b91.5L)</span>' : '';
+        html += dataRow(
+          `(\u2212) Sec 80C \u2014 EPF + VPF${capNote}`,
+          dedAmt(ded80c), nil, true
+        );
+      }
+      if (ded80ccd > 0) {
+        const capNote = (r.nps || 0) > 50000
+          ? ' <span style="font-size:10px;opacity:0.5;">(capped at \u20b950K)</span>' : '';
+        html += dataRow(
+          `(\u2212) Sec 80CCD(1B) \u2014 NPS Contribution${capNote}`,
+          dedAmt(ded80ccd), nil, true
+        );
+      }
+      if (dedPT > 0) {
+        html += dataRow(
+          '(\u2212) Professional Tax <span style="font-size:10px;opacity:0.5;">\u00b7 Sec 16(iii)</span>',
+          dedAmt(dedPT), nil, true
+        );
+      }
+      html += divRow();
+      html += `<tr class="hover:bg-white/[0.02] transition-colors">
+        <td class="py-2.5 pl-6 pr-4 text-xs font-bold text-on-surface">Net Taxable Income</td>
+        <td class="py-2.5 px-4 text-right text-xs font-bold text-on-surface">${fmt(taxable)}</td>
+        <td class="py-2.5 pl-4 pr-6 text-right text-xs text-on-surface-variant/60">${fmt(taxable / 12)}</td>
+      </tr>`;
+
+      // Step 2: Slab-wise tax
+      html += sec('Step 2 \u2014 Tax as per Slabs');
+      slabRows.forEach(s => {
+        const taxStr = s.rate === 0
+          ? `<span class="text-on-surface-variant/40">\u20b90</span>`
+          : `<span class="text-error">\u2212${fmt(s.slabTax)}</span>`;
+        html += dataRow(
+          `${s.range} &nbsp;<span style="background:rgba(255,255,255,0.06);border-radius:4px;padding:1px 5px;font-size:10px;font-weight:600;">${s.rate}%</span>`,
+          taxStr, nil, true
+        );
+      });
+      html += divRow();
+      html += `<tr style="background:rgba(255,255,255,0.02);">
+        <td class="px-6 py-2.5 text-xs font-semibold text-on-surface">Gross Tax <span style="font-size:10px;font-weight:400;opacity:0.55;">(before rebate &amp; cess)</span></td>
+        <td class="px-4 py-2.5 text-right text-xs font-semibold text-on-surface">${fmt(grossTax)}</td>
+        <td class="pl-4 pr-6 py-2.5 text-right text-xs text-on-surface-variant/30">\u2014</td>
+      </tr>`;
+
+      // Step 3: Rebate & Cess
+      html += sec('Step 3 \u2014 Rebate &amp; Cess');
+      if (hasRebate) {
+        html += dataRow(
+          `(\u2212) Sec 87A Rebate <span style="font-size:10px;opacity:0.55;">(Taxable \u2264 \u20b9${(rebateLimit/100000).toFixed(0)}L)</span>`,
+          `<span class="text-secondary font-semibold">\u2212${fmt(rebateAmt)}</span>`, nil
+        );
+        html += `<tr style="background:rgba(68,226,205,0.05);">
+          <td class="px-6 py-2 text-xs font-semibold text-secondary">
+            <span class="material-symbols-outlined" style="font-size:13px;vertical-align:-2px;font-variation-settings:'FILL' 1;">check_circle</span>
+            Tax after 87A Rebate
+          </td>
+          <td class="px-4 py-2 text-right text-xs font-bold text-secondary">\u20b90</td>
+          <td class="pl-4 pr-6 py-2 text-right text-xs text-on-surface-variant/30">\u2014</td>
+        </tr>`;
+      } else {
+        html += dataRow(
+          'Sec 87A Rebate',
+          `<span class="text-on-surface-variant/40">Not applicable</span>`, nil
+        );
+      }
+      html += dataRow(
+        '(+) Health &amp; Education Cess @ 4%',
+        `<span class="text-error/80">+${fmt(cessAmt)}</span>`, nil
+      );
+
+      // Grand total
+      html += divRow();
+      html += `<tr class="total-row">
+        <td class="px-6 py-3 text-on-surface font-bold text-sm">Total Income Tax Payable (Annual)</td>
+        <td class="px-4 py-3 text-right font-bold text-sm text-primary">${fmt(finalTax)}</td>
+        <td class="pl-4 pr-6 py-3 text-right font-bold text-sm text-primary/70">
+          ${fmt(finalMonthly)}<span class="font-normal text-[11px] text-on-surface-variant">/mo</span>
+        </td>
+      </tr>`;
+
+      document.getElementById('tax_comp_body').innerHTML = html;
+    }
+
+        function renderTaxSlabs(r) {
+      const slabs = SLABS[r.regime];
+      const taxable = r.taxable;
+      document.getElementById('slab_info').innerHTML = slabs.map(([lo,hi,rate]) => {
+        const applicable = taxable > lo;
+        const amt = applicable ? Math.min(taxable, hi===Infinity ? taxable : hi) - lo : 0;
+        const tax = applicable ? amt*rate/100 : 0;
+        return `
+          <div class="flex items-center justify-between py-2 border-b border-white/5 ${applicable?'':'opacity-30'}">
+            <span class="text-on-surface-variant text-xs">
+              ${hi===Infinity ? `Above ₹${(lo/100000).toFixed(0)}L` : `₹${(lo/100000).toFixed(lo===0?0:1)}L – ₹${(hi/100000).toFixed(0)}L`}
+              <span class="ml-2 bg-surface-container-high px-1.5 py-0.5 rounded text-[10px]">${rate}%</span>
+            </span>
+            <span class="text-xs ${applicable&&tax>0?'text-error':'text-on-surface-variant'}">${applicable&&tax>0?'−'+fmt(tax):'—'}</span>
+          </div>`;
+      }).join('');
+      const note = document.getElementById('taxable_note').querySelector('p');
+      const rebateLimit = r.regime === 'new' ? 1200000 : 500000;
+      if (r.taxable <= rebateLimit) {
+        note.innerHTML = `<span class="text-secondary">✓ Section 87A Rebate applies</span> — Taxable income (${fmt(r.taxable)}) ≤ ₹${(rebateLimit/100000).toFixed(0)}L limit. Net tax = ₹0; only 4% cess on pre-rebate amount.`;
+      } else {
+        note.textContent = `Taxable income: ${fmt(r.taxable)} after ₹${fmt(r.cfg ? r.cfg.stdDeduction : (r.regime === 'new' ? 75000 : 50000))} standard deduction. 4% cess on base tax of ${fmt(r.tax)}.`;
+      }
+    }
+
+    function renderTaxTips(r) {
+      const marginalRate = r.taxable > 0 ? Math.min(0.312, r.totalTax/r.taxable*1.04+0.05) : 0.2;
+      const tips = [
+        { section:'Section 80C',   detail:'ELSS, PPF, Life Insurance',   save: Math.round(150000*marginalRate) },
+        { section:'Section 80D',   detail:'Health Insurance Premium',    save: Math.round(25000*marginalRate)  },
+        { section:'HRA Exemption', detail:'If paying rent (old regime)', save: Math.round((r.hra||0)*marginalRate) },
+        { section:'NPS 80CCD(1B)',detail:'Additional ₹50K deduction',   save: Math.round(50000*marginalRate)  },
+      ];
+      document.getElementById('tax_tips').innerHTML = tips.map(t => `
+        <div class="flex justify-between items-center p-3 rounded-lg bg-surface-container-low/50 border border-white/5 hover:bg-white/5 transition-colors">
+          <div>
+            <span class="text-on-surface block text-xs font-semibold">${t.section}</span>
+            <span class="text-on-surface-variant text-[11px]">${t.detail}</span>
+          </div>
+          <div class="text-right ml-3">
+            <span class="text-secondary block text-[10px]">Save up to</span>
+            <span class="text-secondary font-semibold text-sm">${fmt(t.save)}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    // ── Main init ──────────────────────────────────────────────────────────
+    window.addEventListener('DOMContentLoaded', () => {
+      const themeIcon = document.getElementById('theme_icon');
+      const isDarkInit = document.documentElement.classList.contains('dark');
+      if (themeIcon) themeIcon.textContent = isDarkInit ? 'light_mode' : 'dark_mode';
+      const mobThemeIcon = document.getElementById('mob_theme_icon');
+      if (mobThemeIcon) mobThemeIcon.textContent = isDarkInit ? 'light_mode' : 'dark_mode';
+
+      const raw = localStorage.getItem('ihs_result');
+      const noDataScreen = `
+        <div class="min-h-screen liquid-bg flex flex-col items-center justify-center text-center px-8" style="background:#0b1326;">
+          <span class="material-symbols-outlined text-6xl mb-4" style="font-variation-settings:'FILL' 1;color:#c0c1ff;">calculate</span>
+          <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:700;color:#dae2fd;margin-bottom:12px;">No Calculation Found</h1>
+          <p style="font-family:Geist,sans-serif;font-size:16px;color:#c7c4d7;margin-bottom:32px;max-width:400px;">Enter your salary details first to see your complete insights.</p>
+          <a href="calculate.html" style="background:linear-gradient(135deg,#8083ff,#494bd6);padding:14px 28px;border-radius:9999px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#fff;font-size:15px;">Go to Calculator →</a>
+        </div>`;
+      if (!raw) { document.body.innerHTML = noDataScreen; return; }
+
+      let r;
+      try { r = JSON.parse(raw); }
+      catch { document.body.innerHTML = noDataScreen; return; }
+
+      // Labels
+      const regimeLabel = (r.regime==='new' ? 'New Tax Regime' : 'Old Tax Regime') + ' · FY 2026-27';
+      document.getElementById('regime_label').textContent = regimeLabel;
+      const regimeBadge = document.getElementById('regime_badge');
+      if (regimeBadge) regimeBadge.textContent = (r.regime==='new'?'New Regime':'Old Regime') + ' · FY 2026-27';
+
+      // Hero numbers
+      document.getElementById('big_net').textContent = fmt(r.mNet);
+      document.getElementById('big_annual_fixed').textContent = 'Annual Fixed: ' + fmt(r.mNet * 12);
+      document.getElementById('big_pct').textContent = Math.round(r.netPct) + '%';
+      document.getElementById('big_avg').textContent = fmt(r.avgMonthlyNet || r.mNet);
+      if (r.effectiveBonus > 0) {
+        document.getElementById('big_with_bonus_wrap').classList.remove('hidden');
+        document.getElementById('big_annual_total').textContent = 'With Bonus: ' + fmt(r.mNet*12 + r.effectiveBonus);
+      }
+
+      // CTC + Deductions panels
+      renderCtcAndDeductions(r);
+
+      // Donut
+      const taxPct   = (r.mTax / r.mGross) * 100;
+      const otherPct = ((r.mEmployeeEpf + r.mEmployerEpf + r.mPT + r.mNPS) / r.mGross) * 100;
+      renderDonut(Math.max(0, 100 - taxPct - otherPct), taxPct, otherPct);
+
+      // Distribution chart
+      try { renderDistributionChart(r); } catch(e) { console.error('renderDistributionChart failed:', e); }
+
+      // 12-month table
+      try { renderMonthlyTable(r); } catch(e) { console.error('renderMonthlyTable failed:', e); }
+
+      // Savings bars
+      const monthlySavings = r.mNet * 0.30;
+      try {
+        renderBars(monthlySavings);
+        document.getElementById('savings_note').textContent =
+          `At 30% savings rate: ${fmt(monthlySavings)}/month · ${fmt(monthlySavings*12)}/year`;
+      } catch(e) { console.error('renderBars failed:', e); }
+
+      // Wealth velocity
+      try {
+        document.getElementById('wv_annual').textContent  = fmt(r.mNet * 12);
+        const savingsAt30 = monthlySavings * 12;
+        const totalPFwealth = (r.totalEpf || 0) + (r.vpf || 0);
+        const totalNPSwealth = r.nps || 0;
+        const totalWealth = savingsAt30 + totalPFwealth + totalNPSwealth;
+        document.getElementById('wv_savings').textContent = fmt(totalWealth);
+        const wvParts = [`Savings (30%): ${fmt(savingsAt30)}`];
+        if (totalPFwealth > 0) wvParts.push(`PF: ${fmt(totalPFwealth)}`);
+        if (totalNPSwealth > 0) wvParts.push(`NPS: ${fmt(totalNPSwealth)}`);
+        document.getElementById('wv_savings_note').textContent = wvParts.join(' · ');
+        const emergencyTarget = r.mNet * 3;
+        const emergencyPct = Math.min(100, Math.round((monthlySavings*12/emergencyTarget)*100));
+        document.getElementById('prog1_pct').textContent = emergencyPct + '%';
+        document.getElementById('prog1_bar').style.width = emergencyPct + '%';
+        document.getElementById('prog1_note').textContent = `Target: ${fmt(emergencyTarget)} · Build in ~${Math.ceil(3/0.3)} months at 30% savings`;
+        // EPF + VPF bar: total PF corpus as % of annual take-home
+        const annualTakeHome = r.mNet * 12;
+        const totalPF = (r.totalEpf || 0) + (r.vpf || 0);
+        const epfPct = annualTakeHome > 0 ? Math.min(100, Math.round((totalPF / annualTakeHome) * 100)) : 0;
+        document.getElementById('prog2_pct').textContent = epfPct + '%';
+        document.getElementById('prog2_bar').style.width = epfPct + '%';
+        if (r.employeeEpf > 0) {
+          let epfNote = `Your ${fmt(r.employeeEpf)} + Employer ${fmt(r.employerEpf)} = ${fmt(r.totalEpf)}/yr EPF`;
+          if (r.vpf > 0) epfNote += ` · VPF ${fmt(r.vpf)} · Total PF ${fmt(totalPF)}/yr`;
+          document.getElementById('prog2_note').textContent = epfNote;
+        } else {
+          document.getElementById('prog2_note').textContent = 'No EPF contribution selected';
+        }
+        // NPS bar: annual NPS as % of annual take-home
+        const npsAnnual = r.nps || 0;
+        const prog3Row = document.getElementById('prog3_row');
+        if (npsAnnual > 0) {
+          prog3Row.classList.remove('hidden');
+          const npsPct = annualTakeHome > 0 ? Math.min(100, Math.round((npsAnnual / annualTakeHome) * 100)) : 0;
+          document.getElementById('prog3_pct').textContent = npsPct + '%';
+          document.getElementById('prog3_bar').style.width = npsPct + '%';
+          document.getElementById('prog3_note').textContent = `NPS: ${fmt(npsAnnual)}/yr (${fmt(r.mNPS)}/mo) · ${npsPct}% of annual take-home going to retirement`;
+        } else {
+          prog3Row.classList.add('hidden');
+        }
+      } catch(e) { console.error('Wealth velocity section failed:', e); }
+
+      // Tax sections
+      try { renderTaxComputation(r); } catch(e) { console.error('renderTaxComputation failed:', e); }
+      try { renderTaxSlabs(r); } catch(e) { console.error('renderTaxSlabs failed:', e); }
+      try { renderTaxTips(r); } catch(e) { console.error('renderTaxTips failed:', e); }
+    });
+  </script>
+
+  <!-- ═══ GLOBAL FEEDBACK MODAL ════════════════════════════════════════════ -->
+  <div id="global_fb_modal" class="fixed inset-0 z-[200] flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closeFeedbackModal()">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="glass-panel rounded-2xl p-6 w-full max-w-sm relative z-10" style="box-shadow:0 24px 64px rgba(0,0,0,0.45);">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Share Feedback</h3>
+        <button onclick="closeFeedbackModal()" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors text-on-surface-variant">
+          <span class="material-symbols-outlined" style="font-size:20px;">close</span>
+        </button>
+      </div>
+      <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3">How accurate is this?</p>
+      <div id="gfb_reaction_btns" class="flex gap-2 mb-2">
+        <button onclick="reactGlobal('accurate',this)" class="reaction-btn flex-1 py-2 rounded-lg border border-white/10 bg-white/5 text-sm font-medium text-on-surface transition-all" style="font-size:13px;">🎯 Spot on</button>
+        <button onclick="reactGlobal('close',this)"    class="reaction-btn flex-1 py-2 rounded-lg border border-white/10 bg-white/5 text-sm font-medium text-on-surface transition-all" style="font-size:13px;">🤔 Close</button>
+        <button onclick="reactGlobal('off',this)"      class="reaction-btn flex-1 py-2 rounded-lg border border-white/10 bg-white/5 text-sm font-medium text-on-surface transition-all" style="font-size:13px;">😕 Off</button>
+      </div>
+      <div id="gfb_reaction_thanks" class="hidden text-xs text-secondary mb-2">Thanks for the rating!</div>
+      <div class="flex flex-col gap-3 mt-4">
+        <textarea id="gfb_details" rows="3" placeholder="Tell us more…" class="field w-full" style="resize:none;"></textarea>
+        <button onclick="submitGlobalFeedback()" id="gfb_submit_btn" class="liquid-btn w-full py-2.5 rounded-full text-white text-sm font-semibold flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined" style="font-size:16px;">send</span> Submit Anonymous Feedback
+        </button>
+        <div id="gfb_sent"  class="hidden text-xs text-secondary text-center">✓ Feedback sent — thank you!</div>
+        <div id="gfb_error" class="hidden text-xs text-error text-center"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let _gfbReaction = null;
+
+    function openFeedbackModal() {
+      document.getElementById('global_fb_modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeFeedbackModal() {
+      document.getElementById('global_fb_modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFeedbackModal(); });
+
+    async function reactGlobal(type, btn) {
+      document.querySelectorAll('#gfb_reaction_btns .reaction-btn').forEach(b => b.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+      document.getElementById('gfb_reaction_thanks').classList.remove('hidden');
+      _gfbReaction = type;
+      const result = JSON.parse(localStorage.getItem('ihs_result') || '{}');
+      fetch('/.netlify/functions/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ How_Accurate: type })
+      }).catch(() => {});
+    }
+
+    async function submitGlobalFeedback() {
+      const details = document.getElementById('gfb_details').value.trim();
+      const btn = document.getElementById('gfb_submit_btn');
+      const errEl = document.getElementById('gfb_error');
+      if (btn) { btn.disabled = true; btn.innerHTML = 'Sending…'; }
+      if (errEl) errEl.classList.add('hidden');
+      let statusCode = null;
+      try {
+        const res = await fetch('/.netlify/functions/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ How_Accurate: _gfbReaction || null, feedback: details || null })
+        });
+        statusCode = res.status;
+        if (!res.ok) throw new Error(`Server returned ${res.status}`);
+      } catch(e) {
+        console.error('feedback error:', e.message);
+        if (errEl) { errEl.textContent = `Couldn't send feedback (${statusCode || 'network error'}). Please try again.`; errEl.classList.remove('hidden'); }
+        if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;">send</span> Submit Anonymous Feedback'; }
+        return;
+      }
+      document.getElementById('gfb_sent').classList.remove('hidden');
+      ['gfb_details'].forEach(id => { const el = document.getElementById(id); if(el) el.disabled = true; });
+      if (btn) { btn.style.display = 'none'; }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function () { if (localStorage.getItem('ihs_theme') === 'light') document.documentElement.classList.remove('dark'); })()</script>
+  <meta name="description"
+    content="Calculate your exact Indian take-home salary for FY 2026-27. Enter your CTC and get a precise breakdown of taxes, EPF, and professional tax." />
+  <meta property="og:title" content="Salary Calculator — In-Hand Salary" />
+  <meta property="og:description"
+    content="Free Indian salary calculator for FY 2026-27. New and old tax regime comparison." />
+  <meta property="og:type" content="website" />
+  <title>Calculate Your Take-Home Pay — in-hand-salary.com</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Geist:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#0b1326", "surface": "#0b1326", "surface-dim": "#0b1326",
+            "surface-bright": "#31394d", "surface-container-lowest": "#060e20",
+            "surface-container-low": "#131b2e", "surface-container": "#171f33",
+            "surface-container-high": "#222a3d", "surface-container-highest": "#2d3449",
+            "surface-variant": "#2d3449", "on-surface": "#dae2fd", "on-surface-variant": "#c7c4d7",
+            "outline": "#908fa0", "outline-variant": "#464554", "primary": "#c0c1ff",
+            "primary-container": "#8083ff", "on-primary": "#1000a9", "on-primary-container": "#0d0096",
+            "primary-fixed": "#e1e0ff", "primary-fixed-dim": "#c0c1ff", "inverse-primary": "#494bd6",
+            "secondary": "#44e2cd", "secondary-container": "#03c6b2", "on-secondary": "#003731",
+            "secondary-fixed": "#62fae3", "secondary-fixed-dim": "#3cddc7",
+            "on-secondary-container": "#004d44", "on-secondary-fixed": "#00201c",
+            "tertiary": "#ddb7ff", "tertiary-container": "#b76dff", "on-tertiary": "#490080",
+            "tertiary-fixed": "#f0dbff", "tertiary-fixed-dim": "#ddb7ff",
+            "on-tertiary-container": "#400071", "on-tertiary-fixed": "#2c0051",
+            "error": "#ffb4ab", "error-container": "#93000a", "on-error": "#690005",
+            "on-error-container": "#ffdad6", "on-background": "#dae2fd", "surface-tint": "#c0c1ff",
+            "inverse-surface": "#dae2fd", "inverse-on-surface": "#283044",
+            "on-primary-fixed": "#07006c", "on-primary-fixed-variant": "#2f2ebe",
+            "on-tertiary-fixed-variant": "#6900b3", "on-secondary-fixed-variant": "#005047"
+          },
+          borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+          spacing: { "unit": "8px", "element-padding": "16px", "gutter": "24px", "container-margin": "32px", "section-gap": "80px" },
+          fontFamily: {
+            "display-xl": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Geist"],
+            "body-md": ["Geist"], "label-sm": ["Geist"]
+          },
+          fontSize: {
+            "display-xl": ["64px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "800" }],
+            "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+            "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+            "label-sm": ["12px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .glow-card {
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), 0 0 40px rgba(68, 226, 205, 0.15);
+    }
+
+    .liquid-bg {
+      background: radial-gradient(circle at 20% 30%, rgba(192, 193, 255, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(68, 226, 205, 0.1) 0%, transparent 50%);
+      background-color: #0b1326;
+    }
+
+    .liquid-btn {
+      background: linear-gradient(135deg, #8083ff 0%, #494bd6 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.3), 0 10px 20px rgba(128, 131, 255, 0.2);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .liquid-btn:hover {
+      transform: scale(1.03);
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.4), 0 15px 30px rgba(128, 131, 255, 0.4);
+    }
+
+    .computed-display {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .allowance-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .allowance-row input {
+      flex: 1;
+    }
+
+    .allowance-row .del-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 180, 171, 0.1);
+      border: 1px solid rgba(255, 180, 171, 0.2);
+      color: #ffb4ab;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .allowance-row .del-btn:hover {
+      background: rgba(255, 180, 171, 0.2);
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(192, 193, 255, 0.15);
+      border-radius: 2px;
+      outline: none;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #c0c1ff;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(192, 193, 255, 0.6);
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #c0c1ff;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 0 8px rgba(192, 193, 255, 0.6);
+    }
+
+    .field {
+      width: 100%;
+      background: rgba(192, 193, 255, 0.07) !important;
+      border: 1.5px solid rgba(192, 193, 255, 0.22) !important;
+      color: #dae2fd !important;
+      padding: 12px 16px;
+      border-radius: 12px !important;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      font-size: 15px;
+      font-family: Geist, sans-serif !important;
+      -webkit-appearance: none;
+      outline: none;
+      box-shadow: none !important;
+    }
+
+    .field:focus {
+      border-color: #c0c1ff !important;
+      background: rgba(192, 193, 255, 0.12) !important;
+      box-shadow: 0 0 0 3px rgba(192, 193, 255, 0.12) !important;
+    }
+
+    .field::placeholder {
+      color: rgba(192, 193, 255, 0.32) !important;
+    }
+
+    select.field {
+      appearance: none !important;
+      cursor: pointer;
+      background-color: rgba(192, 193, 255, 0.07) !important;
+    }
+
+    input.field[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    input.field[type=number]::-webkit-inner-spin-button,
+    input.field[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input.field:-webkit-autofill,
+    input.field:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px rgba(11, 19, 38, 0.95) inset !important;
+      -webkit-text-fill-color: #dae2fd !important;
+    }
+
+    body {
+      min-height: 100dvh;
+    }
+
+    .regime-btn {
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .regime-btn.active {
+      background: linear-gradient(135deg, #8083ff, #494bd6);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 20px rgba(128, 131, 255, 0.4);
+    }
+
+    .regime-btn:not(.active) {
+      background: rgba(255, 255, 255, 0.05);
+      color: #c7c4d7;
+    }
+
+    .reaction-btn.selected {
+      background: rgba(192, 193, 255, 0.18) !important;
+      border-color: rgba(192, 193, 255, 0.45) !important;
+      color: #c0c1ff !important;
+      box-shadow: 0 0 10px rgba(192, 193, 255, 0.15);
+    }
+
+    .regime-btn:not(.active):hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ── Theme Toggle ── */
+    .theme-toggle-btn {
+      background: rgba(192, 193, 255, 0.12);
+      border: 1px solid rgba(192, 193, 255, 0.2);
+      color: #c0c1ff;
+      transition: all 0.25s;
+    }
+
+    .theme-toggle-btn:hover {
+      background: rgba(192, 193, 255, 0.22);
+      transform: scale(1.1);
+    }
+
+    /* ── Light Mode Overrides (Warm) ── */
+    html:not(.dark) .theme-toggle-btn {
+      background: rgba(109, 40, 217, 0.1);
+      border: 1px solid rgba(109, 40, 217, 0.25);
+      color: #6d28d9;
+    }
+
+    html:not(.dark) body,
+    html:not(.dark) .liquid-bg {
+      background-color: #fdf6ee !important;
+    }
+
+    html:not(.dark) .liquid-bg {
+      background: radial-gradient(circle at 18% 28%, rgba(200, 140, 60, 0.10) 0%, transparent 50%), radial-gradient(circle at 82% 68%, rgba(60, 160, 120, 0.08) 0%, transparent 50%), #fdf6ee !important;
+    }
+
+    html:not(.dark) .glass-panel {
+      background: rgba(255, 251, 243, 0.96) !important;
+      border-color: rgba(185, 130, 60, 0.28) !important;
+      box-shadow: 0 2px 20px rgba(160, 100, 30, 0.13), 0 1px 4px rgba(0, 0, 0, 0.07) !important;
+    }
+
+    html:not(.dark) header {
+      background: rgba(253, 246, 232, 0.98) !important;
+      border-color: rgba(185, 130, 60, 0.25) !important;
+      box-shadow: 0 1px 0 rgba(185, 130, 60, 0.18) !important;
+    }
+
+    html:not(.dark) .text-on-background,
+    html:not(.dark) .text-on-surface {
+      color: #1a0a00 !important;
+    }
+
+    html:not(.dark) .text-on-surface-variant {
+      color: #6b3818 !important;
+    }
+
+    html:not(.dark) .text-primary {
+      color: #6d28d9 !important;
+    }
+
+    html:not(.dark) .text-secondary {
+      color: #047857 !important;
+    }
+
+    html:not(.dark) .text-tertiary {
+      color: #7c3aed !important;
+    }
+
+    html:not(.dark) .text-error {
+      color: #b91c1c !important;
+    }
+
+    html:not(.dark) .text-white {
+      color: #1a0a00 !important;
+    }
+
+    html:not(.dark) .glow-text-primary {
+      text-shadow: 0 0 20px rgba(109, 40, 217, 0.22);
+    }
+
+    html:not(.dark) .glow-text-secondary {
+      text-shadow: 0 0 20px rgba(4, 120, 87, 0.20);
+    }
+
+    html:not(.dark) h1,
+    html:not(.dark) h2,
+    html:not(.dark) h3 {
+      color: #1a0a00 !important;
+    }
+
+    html:not(.dark) .text-transparent.bg-clip-text {
+      background-image: linear-gradient(to right, #6d28d9, #047857) !important;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    html:not(.dark) .liquid-btn {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6) !important;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.30) !important;
+      color: #ffffff !important;
+    }
+
+    html:not(.dark) .liquid-btn span {
+      color: #ffffff !important;
+    }
+
+    html:not(.dark) .field {
+      background: rgba(255, 248, 237, 0.97) !important;
+      color: #1a0a00 !important;
+      border-color: rgba(185, 130, 60, 0.40) !important;
+    }
+
+    html:not(.dark) .field:focus {
+      background: #ffffff !important;
+      border-color: #6d28d9 !important;
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1) !important;
+    }
+
+    html:not(.dark) .field::placeholder {
+      color: rgba(107, 56, 24, 0.52) !important;
+    }
+
+    html:not(.dark) select.field {
+      background-color: rgba(255, 248, 237, 0.97) !important;
+    }
+
+    html:not(.dark) input.field:-webkit-autofill,
+    html:not(.dark) input.field:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px rgba(255, 248, 237, 0.99) inset !important;
+      -webkit-text-fill-color: #1a0a00 !important;
+    }
+
+    html:not(.dark) .computed-display {
+      background: rgba(255, 245, 228, 0.85) !important;
+      border-color: rgba(185, 130, 60, 0.22) !important;
+    }
+
+    html:not(.dark) .regime-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 0 16px rgba(124, 58, 237, 0.32) !important;
+    }
+
+    html:not(.dark) .regime-btn:not(.active) {
+      background: rgba(255, 248, 237, 0.75) !important;
+      color: #6b3818 !important;
+      border-color: rgba(185, 130, 60, 0.22) !important;
+    }
+
+    html:not(.dark) .border-white\/10 {
+      border-color: rgba(185, 130, 60, 0.20) !important;
+    }
+
+    html:not(.dark) .border-white\/5 {
+      border-color: rgba(185, 130, 60, 0.13) !important;
+    }
+
+    html:not(.dark) nav.fixed.bottom-0 {
+      background: rgba(253, 246, 232, 0.99) !important;
+      border-color: rgba(185, 130, 60, 0.25) !important;
+    }
+
+    html:not(.dark) .allowance-row .del-btn {
+      background: rgba(185, 28, 28, 0.08) !important;
+      border-color: rgba(185, 28, 28, 0.22) !important;
+      color: #b91c1c !important;
+    }
+
+    html:not(.dark) input[type=range] {
+      background: rgba(109, 40, 217, 0.18) !important;
+    }
+
+    html:not(.dark) input[type=range]::-webkit-slider-thumb {
+      background: #6d28d9 !important;
+      box-shadow: 0 0 8px rgba(109, 40, 217, 0.35) !important;
+    }
+
+    html:not(.dark) .reaction-btn {
+      background: rgba(255, 248, 237, 0.88) !important;
+      border-color: rgba(185, 130, 60, 0.28) !important;
+      color: #1a0a00 !important;
+    }
+
+    html:not(.dark) .reaction-btn.selected {
+      background: rgba(109, 40, 217, 0.10) !important;
+      border-color: rgba(109, 40, 217, 0.42) !important;
+      color: #6d28d9 !important;
+      box-shadow: 0 0 10px rgba(109, 40, 217, 0.12) !important;
+    }
+
+    /* ── Visitor Pill ── */
+    #visitor_pill {
+      transition: opacity 0.6s ease;
+    }
+
+    html:not(.dark) #visitor_pill {
+      border-color: rgba(185, 130, 60, 0.28) !important;
+      background: rgba(253, 246, 232, 0.85) !important;
+      color: #6b3818 !important;
+    }
+
+    /* ── Nav link size fix (was 24px headline-md, too large) ── */
+    header nav a {
+      font-size: 15px !important;
+      font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ── Responsive H1 ── */
+    @media(max-width:767px) {
+      .text-display-xl {
+        font-size: 36px !important;
+        line-height: 1.2 !important;
+      }
+
+      .font-display-xl {
+        font-size: 36px !important;
+      }
+    }
+
+    @media(min-width:768px) and (max-width:1023px) {
+      .text-display-xl {
+        font-size: 48px !important;
+        line-height: 1.15 !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen liquid-bg overflow-x-hidden flex flex-col pb-28 md:pb-0">
+
+  <!-- Top Nav -->
+  <header
+    class="bg-surface/20 backdrop-blur-xl sticky top-0 z-50 border-b border-white/10 shadow-[0_0_20px_rgba(192,193,255,0.1)] hidden md:block">
+    <div class="flex justify-between items-center px-container-margin py-element-padding max-w-7xl mx-auto">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary"
+          style="font-variation-settings:'FILL' 1;">account_balance_wallet</span>
+        <span class="font-headline-lg text-headline-lg tracking-tight text-primary">in-hand-salary.com</span>
+      </a>
+      <nav class="flex gap-6">
+        <a href="index.html"
+          class="font-headline-md text-headline-md text-on-surface-variant/70 hover:text-on-surface hover:bg-white/5 transition-all px-4 py-2 rounded-lg">Home</a>
+        <a href="calculate.html"
+          class="font-headline-md text-headline-md text-primary px-4 py-2 rounded-lg bg-white/5">Calculate</a>
+        <button onclick="openFeedbackModal()"
+          class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-white/5 transition-all"
+          style="font-size:15px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;">
+          <span class="material-symbols-outlined"
+            style="font-size:16px;font-variation-settings:'FILL' 1;">rate_review</span>Feedback
+        </button>
+        <div id="visitor_pill" title="Total page visits"
+          style="display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:9999px;border:1px solid rgba(192,193,255,0.2);background:rgba(192,193,255,0.08);color:#c0c1ff;font-size:12px;font-family:Geist,sans-serif;font-weight:600;letter-spacing:0.04em;cursor:default;">
+          <span class="material-symbols-outlined"
+            style="font-size:14px;font-variation-settings:'FILL' 1;color:#c0c1ff;">visibility</span>
+          <span id="visitor_count">—</span>
+          <span style="opacity:0.7;font-weight:400;">visitors</span>
+        </div>
+        <button onclick="toggleTheme()" id="theme_toggle"
+          class="w-9 h-9 rounded-full flex items-center justify-center theme-toggle-btn" title="Toggle light/dark mode"
+          aria-label="Toggle theme">
+          <span id="theme_icon" class="material-symbols-outlined"
+            style="font-size:20px;font-variation-settings:'FILL' 1;">light_mode</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow px-container-margin py-section-gap max-w-7xl mx-auto w-full">
+    <div class="mb-16 text-center">
+      <h1
+        class="font-display-xl text-display-xl text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary mb-6 drop-shadow-[0_0_30px_rgba(192,193,255,0.3)]">
+        Calculate Your Take-Home</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Enter your details below. Results
+        update live as you type.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+
+      <!-- Left: Inputs -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter">
+
+        <!-- Earnings Base -->
+        <section class="glass-panel rounded-xl p-8 relative overflow-hidden group">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          </div>
+          <div class="flex items-center gap-3 mb-6 relative z-10">
+            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary"
+                style="font-variation-settings:'FILL' 1;">payments</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Package &amp; Salary Structure</h2>
+          </div>
+          <div class="flex flex-col gap-6 relative z-10">
+
+            <!-- CTC -->
+            <div class="flex flex-col gap-2">
+              <label class="font-label-sm text-label-sm text-on-surface-variant">Annual CTC (₹) *</label>
+              <input id="inp_ctc" class="field" type="text" placeholder="e.g. 12,00,000"
+                oninput="formatCTC(this);recalc()" />
+              <p class="font-label-sm text-label-sm text-on-surface-variant/50 text-xs">CTC = Fixed Pay + Variable Bonus
+                + all Benefits your company pays</p>
+            </div>
+
+            <!-- What's included in CTC -->
+            <div class="flex flex-col gap-3">
+              <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Does your CTC
+                include?</span>
+              <div class="flex flex-wrap gap-x-6 gap-y-3">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="chk_medical" onchange="toggleMedical(this.checked);recalc()"
+                    class="w-4 h-4 rounded accent-primary" />
+                  <span class="font-body-md text-sm text-on-surface-variant">Medical Insurance Premium</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="chk_gratuity" onchange="recalc()" class="w-4 h-4 rounded accent-primary" />
+                  <span class="font-body-md text-sm text-on-surface-variant">Gratuity <span
+                      class="text-on-surface-variant/50">(auto ~4.81% of Basic)</span></span>
+                </label>
+              </div>
+              <div id="medical_row" class="hidden">
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-2">Medical Insurance Premium
+                  (₹/yr)</label>
+                <input id="inp_medical" class="field" type="text" placeholder="e.g. 15,000"
+                  oninput="formatCTC(this);recalc()" />
+              </div>
+            </div>
+
+            <!-- Computed: Fixed Salary + Basic + Gratuity -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="computed-display flex flex-col gap-1">
+                <span
+                  class="font-label-sm text-label-sm text-on-surface-variant/70 text-xs uppercase tracking-wide">Fixed
+                  Salary</span>
+                <span id="computed_fixed" class="font-headline-md text-headline-md text-on-surface">₹ —</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant/50 text-xs">CTC − Bonus −
+                  Benefits</span>
+              </div>
+              <div class="computed-display flex flex-col gap-1">
+                <span
+                  class="font-label-sm text-label-sm text-on-surface-variant/70 text-xs uppercase tracking-wide">Gratuity</span>
+                <span id="computed_gratuity" class="font-headline-md text-headline-md text-tertiary">₹ —</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant/50 text-xs">If included in CTC</span>
+              </div>
+            </div>
+
+            <!-- Basic Pay override -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <label class="font-label-sm text-label-sm text-on-surface-variant">Basic Pay (₹/yr)</label>
+                <span id="computed_basic_hint" class="font-label-sm text-label-sm text-primary text-xs"></span>
+              </div>
+              <input id="inp_basic_override" class="field" type="text" placeholder="Auto — 50% of fixed salary"
+                oninput="formatCTC(this);recalc()" />
+              <p class="font-label-sm text-label-sm text-on-surface-variant/50 text-xs">
+                Ideally 50% of fixed salary (CTC − bonus − insurance − gratuity). Override only if your offer letter
+                states a different Basic.
+              </p>
+            </div>
+
+            <!-- HRA + City -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <label class="font-label-sm text-label-sm text-on-surface-variant">HRA (₹/yr)</label>
+                  <span id="computed_hra_hint" class="font-label-sm text-label-sm text-primary text-xs"></span>
+                </div>
+                <input id="inp_hra" class="field" type="text" placeholder="Auto — 50% of Basic (metro)"
+                  oninput="formatCTC(this);recalc()" />
+                <p class="font-label-sm text-label-sm text-on-surface-variant/50 text-xs">Auto: 50% of Basic for metro,
+                  40% for non-metro. Override only if offer letter differs.</p>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="font-label-sm text-label-sm text-on-surface-variant">City Type (for HRA)</label>
+                <select id="inp_city" class="field" onchange="recalc()">
+                  <option value="metro">Metro city (50% of Basic)</option>
+                  <option value="nonmetro">Non-Metro city (40% of Basic)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Allowances -->
+            <div class="flex flex-col gap-3">
+              <div class="flex justify-between items-center">
+                <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Allowances
+                  <span class="normal-case text-on-surface-variant/50">(LTA, internet, fuel, meal, etc.)</span></label>
+                <button onclick="addAllowance()"
+                  class="flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-primary-fixed-dim transition-colors">
+                  <span class="material-symbols-outlined" style="font-size:16px;">add_circle</span> Add
+                </button>
+              </div>
+              <div id="allowances_list" class="flex flex-col gap-2"></div>
+              <p id="allowances_note" class="font-label-sm text-label-sm text-secondary text-xs hidden"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Variable Pay / Bonus -->
+        <section class="glass-panel rounded-xl p-8 relative overflow-hidden group">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-tertiary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          </div>
+          <div class="flex items-center gap-3 mb-6 relative z-10">
+            <div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-tertiary"
+                style="font-variation-settings:'FILL' 1;">workspace_premium</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Variable Pay / Bonus</h2>
+          </div>
+          <div class="flex flex-col gap-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-2">
+                <label class="font-label-sm text-label-sm text-on-surface-variant">Target Bonus (₹/yr · leave blank if
+                  none)</label>
+                <input id="inp_bonus" class="field" type="text" placeholder="e.g. 1,20,000"
+                  oninput="formatCTC(this);recalc()" />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="font-label-sm text-label-sm text-on-surface-variant">Paid</label>
+                <select id="inp_bonus_freq" class="field" onchange="recalc()">
+                  <option value="yearly">Yearly — once in March</option>
+                  <option value="halfyearly">Half-Yearly — Sep &amp; Mar</option>
+                  <option value="quarterly">Quarterly — Jun, Sep, Dec, Mar</option>
+                </select>
+              </div>
+            </div>
+            <!-- Payout % slider -->
+            <div class="flex flex-col gap-3">
+              <div class="flex justify-between items-center">
+                <label class="font-label-sm text-label-sm text-on-surface-variant">Expected Payout</label>
+                <span id="bonus_pct_label" class="font-headline-md text-headline-md text-tertiary">100%</span>
+              </div>
+              <input id="inp_bonus_pct" type="range" min="0" max="200" step="5" value="100"
+                oninput="document.getElementById('bonus_pct_label').textContent=this.value+'%';recalc()" />
+              <div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant/50 text-xs px-1">
+                <span>0%</span><span>50%</span><span>100%</span><span>150%</span><span>200%</span>
+              </div>
+            </div>
+            <!-- Effective bonus display -->
+            <div id="bonus_summary" class="hidden computed-display flex gap-6">
+              <div>
+                <span
+                  class="font-label-sm text-label-sm text-on-surface-variant/70 text-xs uppercase tracking-wide block mb-1">Effective
+                  Annual Bonus</span>
+                <span id="computed_bonus" class="font-headline-md text-headline-md text-tertiary">₹ —</span>
+              </div>
+              <div>
+                <span
+                  class="font-label-sm text-label-sm text-on-surface-variant/70 text-xs uppercase tracking-wide block mb-1">Per
+                  Payment</span>
+                <span id="computed_bonus_per" class="font-headline-md text-headline-md text-on-surface">₹ —</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Deductions -->
+        <section class="glass-panel rounded-xl p-8 relative overflow-hidden group">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          </div>
+          <div class="flex items-center gap-3 mb-6 relative z-10">
+            <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-secondary"
+                style="font-variation-settings:'FILL' 1;">money_off</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Deductions &amp; Benefits</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <label class="font-label-sm text-label-sm text-on-surface-variant">EPF Contribution</label>
+                <span id="computed_epf_hint" class="font-label-sm text-label-sm text-primary text-xs"></span>
+              </div>
+              <select id="inp_epf" class="field" onchange="recalc()">
+                <option value="12pct">Auto — 12% of Basic (most companies)</option>
+                <option value="1800">Capped — ₹1,800/month (₹15K wage ceiling)</option>
+                <option value="0">Opt Out / Not Applicable</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="font-label-sm text-label-sm text-on-surface-variant">VPF — Voluntary PF (₹/yr)</label>
+              <input id="inp_vpf" class="field" type="text" placeholder="Optional — extra PF above 12%"
+                oninput="formatCTC(this);recalc()" />
+              <p class="font-label-sm text-label-sm text-on-surface-variant/50 text-xs">Deducted from salary; counts
+                toward 80C limit (old regime).</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="font-label-sm text-label-sm text-on-surface-variant">NPS Employee Contribution
+                (₹/yr)</label>
+              <input id="inp_nps" class="field" type="text" placeholder="Optional — 80CCD benefit in old regime"
+                oninput="formatCTC(this);recalc()" />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="font-label-sm text-label-sm text-on-surface-variant">Professional Tax (₹/yr)</label>
+              <input id="inp_pt" class="field" type="text" placeholder="Auto — ₹2,400/yr"
+                oninput="formatCTC(this);recalc()" />
+              <p class="font-label-sm text-label-sm text-on-surface-variant/50 text-xs">Default ₹2,400/yr (most states).
+                Leave blank for auto, or enter your state's exact annual amount.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="font-label-sm text-label-sm text-on-surface-variant mb-2">Tax Regime</label>
+              <div class="flex gap-3 mt-1">
+                <button id="btn_new" class="regime-btn active" onclick="setRegime('new')">New Regime</button>
+                <button id="btn_old" class="regime-btn" onclick="setRegime('old')">Old Regime</button>
+              </div>
+              <p id="regime_note" class="font-label-sm text-label-sm text-on-surface-variant mt-1"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Live Estimate -->
+      <div class="lg:col-span-4">
+        <div class="sticky top-28">
+          <div class="glass-panel glow-card rounded-xl p-8 flex flex-col items-center text-center">
+            <h3 class="font-headline-md text-headline-md text-secondary mb-1">Live Estimate</h3>
+            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-6">Monthly
+              In-Hand</p>
+
+            <!-- Liquid fill circle -->
+            <div
+              class="relative w-44 h-44 rounded-full border border-secondary/30 flex items-center justify-center mb-6 bg-surface-container/30 shadow-[inset_0_0_20px_rgba(68,226,205,0.08)] overflow-hidden">
+              <div id="liquid_fill"
+                class="absolute bottom-0 left-0 right-0 bg-secondary/10 border-t border-secondary/30 transition-all duration-700"
+                style="height:0%"></div>
+              <span id="live_monthly"
+                class="font-display-xl text-[28px] font-bold text-on-surface relative z-10 leading-tight">₹ —</span>
+            </div>
+
+            <div class="w-full space-y-3 mb-6 text-left">
+              <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                <span class="text-on-surface-variant font-body-md text-sm">Fixed Gross Monthly</span>
+                <span id="live_gross" class="text-on-surface font-body-lg text-sm">₹ —</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                <span class="text-on-surface-variant font-body-md text-sm">Income Tax (TDS)</span>
+                <span id="live_tax" class="text-error font-body-lg text-sm">— ₹ —</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                <span class="text-on-surface-variant font-body-md text-sm">EPF — Employee (12%)</span>
+                <span id="live_epf_ee" class="text-error font-body-lg text-sm">— ₹ —</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                <span class="text-on-surface-variant font-body-md text-sm">EPF — Employer (12%)</span>
+                <span id="live_epf_er" class="text-error font-body-lg text-sm">— ₹ —</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                <span class="text-on-surface-variant font-body-md text-sm">Professional Tax</span>
+                <span id="live_pt" class="text-error font-body-lg text-sm">— ₹ —</span>
+              </div>
+              <div id="live_nps_row" class="hidden flex justify-between items-center border-b border-white/5 pb-2">
+                <span class="text-on-surface-variant font-body-md text-sm">NPS Contribution</span>
+                <span id="live_nps" class="text-error font-body-lg text-sm">— ₹ —</span>
+              </div>
+              <div id="live_vpf_row" class="hidden flex justify-between items-center border-b border-white/5 pb-2">
+                <span class="text-on-surface-variant font-body-md text-sm">VPF (Voluntary PF)</span>
+                <span id="live_vpf" class="text-error font-body-lg text-sm">— ₹ —</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                <span class="text-on-surface-variant font-body-md text-sm">Total Deductions</span>
+                <span id="live_deductions" class="text-error font-body-lg text-sm">— ₹ —</span>
+              </div>
+              <div id="live_bonus_row" class="hidden flex justify-between items-center border-b border-white/5 pb-2">
+                <span class="text-on-surface-variant font-body-md text-sm">Bonus Month Take-Home</span>
+                <span id="live_bonus_month" class="text-tertiary font-body-lg text-sm font-semibold">₹ —</span>
+              </div>
+              <div id="live_avg_row" class="hidden flex justify-between items-center pb-2">
+                <span class="text-on-surface-variant font-body-md text-sm">Avg Monthly (incl. bonus)</span>
+                <span id="live_avg" class="text-secondary font-body-lg text-sm font-semibold">₹ —</span>
+              </div>
+            </div>
+
+            <button onclick="viewInsights()"
+              class="liquid-btn w-full text-white font-headline-md text-[16px] py-4 rounded-full flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
+              View Detailed Insights
+            </button>
+          </div>
+
+          <!-- Regime Comparison (shows after calc) -->
+          <div id="regime_compare" class="glass-panel rounded-xl p-5 mt-gutter hidden">
+            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3">Regime
+              Comparison</p>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-body-md text-on-surface">New Regime</span>
+              <span id="cmp_new" class="font-headline-md text-on-surface">₹ —</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-body-md text-on-surface">Old Regime</span>
+              <span id="cmp_old" class="font-headline-md text-on-surface">₹ —</span>
+            </div>
+            <p id="cmp_verdict" class="font-label-sm text-label-sm text-secondary mt-3"></p>
+          </div>
+
+          <!-- Feedback Widget -->
+          <div class="glass-panel rounded-xl p-5 mt-gutter">
+            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3">How accurate
+              is this?</p>
+            <div id="calc_reaction_btns" class="flex gap-2 mb-3">
+              <button onclick="reactCalc('accurate', this)"
+                class="reaction-btn flex-1 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-medium text-on-surface transition-all"
+                style="font-size:13px;">🎯 Spot on</button>
+              <button onclick="reactCalc('close', this)"
+                class="reaction-btn flex-1 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-medium text-on-surface transition-all"
+                style="font-size:13px;">🤔 Close</button>
+              <button onclick="reactCalc('off', this)"
+                class="reaction-btn flex-1 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-medium text-on-surface transition-all"
+                style="font-size:13px;">😕 Off</button>
+            </div>
+            <div id="calc_reaction_thanks" class="hidden text-xs text-secondary mb-2">Thanks for the rating!</div>
+
+            <div id="calc_feedback_form" class="mt-3 space-y-3">
+              <textarea id="calc_fb_details" rows="3" placeholder="Tell us more…"
+                class="field w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:border-primary/50 resize-none"></textarea>
+              <button onclick="submitCalcFeedback()"
+                class="liquid-btn w-full py-2.5 rounded-full text-white text-sm font-semibold flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined" style="font-size:16px;">send</span>
+                Submit Anonymous Feedback
+              </button>
+              <div id="calc_fb_sent" class="hidden text-xs text-secondary text-center pt-1">✓ Feedback sent — thank you!
+              </div>
+              <div id="calc_fb_error" class="hidden text-xs text-error text-center pt-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav
+    class="bg-surface/30 backdrop-blur-2xl fixed bottom-0 w-full z-50 rounded-t-lg border-t border-white/20 shadow-[0_-8px_32px_rgba(0,0,0,0.3)] md:hidden">
+    <div class="flex justify-around items-center px-4 pb-6 pt-2">
+      <a href="index.html"
+        class="flex flex-col items-center gap-1 text-on-surface-variant/60 hover:text-secondary px-4 py-1 transition-colors">
+        <span class="material-symbols-outlined">home</span>
+        <span class="font-label-sm text-label-sm">Home</span>
+      </a>
+      <a href="calculate.html"
+        class="flex flex-col items-center gap-1 bg-secondary/20 text-secondary shadow-[0_0_15px_rgba(68,226,205,0.3)] rounded-xl px-4 py-1">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">calculate</span>
+        <span class="font-label-sm text-label-sm">Calculate</span>
+      </a>
+      <button onclick="openFeedbackModal()"
+        class="flex flex-col items-center gap-1 text-on-surface-variant/60 hover:text-secondary px-4 py-1 transition-colors">
+        <span class="material-symbols-outlined">feedback</span>
+        <span class="font-label-sm text-label-sm">Feedback</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Footer -->
+  <footer
+    class="bg-surface-container-lowest/50 backdrop-blur-md border-t border-outline-variant/20 mt-section-gap w-full">
+    <div
+      class="flex flex-col md:flex-row justify-between items-center text-center md:text-left px-container-margin py-[32px] gap-4 max-w-7xl mx-auto pb-24 md:py-[32px]">
+      <div class="flex md:hidden items-center gap-1.5 text-xs text-on-surface-variant/70">
+        <span class="material-symbols-outlined"
+          style="font-size:14px;font-variation-settings:'FILL' 1;color:#c0c1ff;">visibility</span>
+        <span id="mobile_visitor_count"
+          style="font-size:11px;font-family:Geist,sans-serif;font-weight:700;color:#c0c1ff;letter-spacing:0.03em;">—</span>
+        <span style="font-size:11px;">visitors</span>
+      </div>
+      <span class="font-body-md text-body-md text-on-surface-variant">© 2026 Sarfaraz Shaikh · in-hand-salary.com</span>
+      <div class="flex gap-6">
+        <a href="privacy.html"
+          class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Privacy</a>
+        <a href="terms.html"
+          class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Terms</a>
+        <a href="disclaimer.html"
+          class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── FY 2026-27 SALARY CALCULATION ENGINE ────────────────────────────────
+
+    const TAX = {
+      new: {
+        label: 'New Regime (FY 2026-27)', stdDeduction: 75000, rebateLimit: 1200000,
+        slabs: [[0, 400000, 0], [400000, 800000, 0.05], [800000, 1200000, 0.10],
+        [1200000, 1600000, 0.15], [1600000, 2000000, 0.20], [2000000, 2400000, 0.25], [2400000, Infinity, 0.30]]
+      },
+      old: {
+        label: 'Old Regime (FY 2026-27)', stdDeduction: 50000, rebateLimit: 500000,
+        slabs: [[0, 250000, 0], [250000, 500000, 0.05], [500000, 1000000, 0.20], [1000000, Infinity, 0.30]]
+      }
+    };
+
+    const PT = { MH: 2500, KA: 2400, TS: 2400, TN: 1200, AP: 2400, WB: 2400, NONE: 0 };
+    // Bonus paid months (fiscal Apr=1…Mar=12)
+    const BONUS_MONTHS = { yearly: [12], halfyearly: [6, 12], quarterly: [3, 6, 9, 12] };
+    const MONTH_NAMES = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+
+    function slabTax(income, slabs) {
+      let tax = 0;
+      for (const [lo, hi, rate] of slabs) {
+        if (income <= lo) break;
+        tax += (Math.min(income, hi) - lo) * rate;
+      }
+      return tax;
+    }
+
+    // ── Main calculation ─────────────────────────────────────────────────────
+    function calcSalary(opts) {
+      const { ctc, hraOverride, cityType, epfChoice, npsAnnual, vpfAnnual, ptAmount, regime,
+        bonusTarget, bonusFreq, bonusPct, allowancesTotal,
+        medInsurance, hasGratuity, basicOverride } = opts;
+      if (!ctc || ctc < 1) return null;
+
+      // Effective bonus (after payout %)
+      const effectiveBonus = (bonusTarget || 0) * ((bonusPct || 100) / 100);
+
+      // Fixed Salary = CTC − full bonus target − medical insurance − gratuity
+      // Use full bonusTarget (not effectiveBonus) so fixedSalary reflects actual CTC structure.
+      // effectiveBonus (after payout %) is added back only when computing taxable cash gross.
+      // Gratuity is circular (depends on Basic which depends on Fixed), solve algebraically:
+      //   gratuity = 4.81% of Basic = 4.81% × 50% × fixedSalary = 2.405% of fixedSalary
+      //   fixedSalary × (1 + 0.02405) = ctc − bonusTarget − medInsurance
+      const medIns = hasGratuity ? (medInsurance || 0) : (medInsurance || 0);
+      const deductFromCTC = (bonusTarget || 0) + medIns;
+      const fixedSalary = hasGratuity
+        ? (ctc - deductFromCTC) / 1.02405
+        : (ctc - deductFromCTC);
+      const gratuity = hasGratuity ? fixedSalary * 0.02405 : 0;
+
+      // Basic = 50% of Fixed Salary, or user override if valid
+      const basic = (basicOverride > 0 && basicOverride < fixedSalary) ? basicOverride : fixedSalary * 0.5;
+      const hra = hraOverride > 0 ? hraOverride : basic * (cityType === 'metro' ? 0.5 : 0.4);
+      const allowances = allowancesTotal || 0;
+
+      // EPF
+      let employeeEpf = 0, employerEpf = 0;
+      if (epfChoice === '12pct') { employeeEpf = basic * 0.12; employerEpf = basic * 0.12; }
+      else if (epfChoice === '1800') { employeeEpf = 21600; employerEpf = 21600; }
+
+      const pt = (ptAmount && ptAmount > 0) ? ptAmount : 2400;
+      const nps = npsAnnual || 0;
+      const vpf = vpfAnnual || 0;
+      const cfg = TAX[regime];
+
+      // Taxable = (Fixed cash + Bonus) − EmployerEPF − deductions
+      // Fixed cash = fixedSalary − employerEPF  (employer EPF in CTC, goes to PF not bank)
+      const annualCashGross = fixedSalary - employerEpf + effectiveBonus;
+      let taxable;
+      if (regime === 'new') {
+        taxable = Math.max(0, annualCashGross - cfg.stdDeduction);
+      } else {
+        const ded80c = Math.min(employeeEpf + vpf, 150000); // VPF counts toward 80C cap
+        const ded80ccd = Math.min(nps, 50000);
+        taxable = Math.max(0, annualCashGross - cfg.stdDeduction - ded80c - ded80ccd - pt);
+      }
+
+      let tax = slabTax(taxable, cfg.slabs);
+      if (taxable <= cfg.rebateLimit) tax = 0;
+      const cess = tax * 0.04;
+      const totalTax = tax + cess;
+
+      // Monthly figures
+      const mFixedGross = fixedSalary / 12;  // CTC fixed component per month (gross before deductions)
+      const mEmployeeEpf = employeeEpf / 12;
+      const mEmployerEpf = employerEpf / 12;
+      const mPT = pt / 12;
+      const mTax = totalTax / 12;   // TDS spread evenly across 12 months
+      const mNPS = nps / 12;
+      const mVPF = vpf / 12;
+      const mDed = mEmployeeEpf + mEmployerEpf + mPT + mTax + mNPS + mVPF;
+      const mNet = mFixedGross - mDed;  // base monthly (no bonus)
+
+      // 12-month breakdown (fiscal year Apr→Mar)
+      const bonusMonthNums = BONUS_MONTHS[bonusFreq || 'yearly'] || [12];
+      const bonusPerPayment = bonusMonthNums.length > 0 ? effectiveBonus / bonusMonthNums.length : 0;
+      const months12 = MONTH_NAMES.map((name, i) => {
+        const num = i + 1;
+        const isBonus = bonusMonthNums.includes(num) && effectiveBonus > 0;
+        const bonusAmt = isBonus ? bonusPerPayment : 0;
+        return { name, fixedNet: mNet, bonus: bonusAmt, totalNet: mNet + bonusAmt, isBonus };
+      });
+
+      return {
+        ctc, fixedSalary, basic, hra, gratuity, medInsurance: medIns, allowances, effectiveBonus,
+        employeeEpf, employerEpf, totalEpf: employeeEpf + employerEpf,
+        pt, nps, vpf, bonusFreq: bonusFreq || 'yearly', bonusMonthNums, bonusPerPayment,
+        taxable, tax, cess, totalTax,
+        mGross: mFixedGross, mFixedGross, mEmployeeEpf, mEmployerEpf, mPT, mTax, mNPS, mVPF, mDed, mNet,
+        months12, regime, cfg,
+        netPct: mNet / Math.max(mFixedGross, 1) * 100,
+        avgMonthlyNet: (mNet * 12 + effectiveBonus) / 12
+      };
+    }
+
+    // ─── ALLOWANCES ──────────────────────────────────────────────────────────
+    let allowances = [];   // [{name, amount}]
+
+    function addAllowance() {
+      const idx = allowances.length;
+      allowances.push({ name: '', amount: 0 });
+      renderAllowanceRows();
+      // focus the name field of the new row
+      setTimeout(() => {
+        const el = document.getElementById(`al_name_${idx}`);
+        if (el) el.focus();
+      }, 50);
+    }
+
+    function removeAllowance(idx) {
+      allowances.splice(idx, 1);
+      renderAllowanceRows();
+      recalc();
+    }
+
+    function getAllowancesTotal() {
+      return allowances.reduce((s, a) => s + (parseFloat(String(a.amount).replace(/,/g, '')) || 0), 0);
+    }
+
+    function renderAllowanceRows() {
+      const list = document.getElementById('allowances_list');
+      list.innerHTML = '';
+      allowances.forEach((a, i) => {
+        const row = document.createElement('div');
+        row.className = 'allowance-row';
+
+        // Use DOM construction — never interpolate user strings into innerHTML
+        const nameInput = document.createElement('input');
+        nameInput.id = `al_name_${i}`;
+        nameInput.className = 'field';
+        nameInput.type = 'text';
+        nameInput.placeholder = 'Allowance name (e.g. LTA)';
+        nameInput.style.flex = '1.4';
+        nameInput.value = a.name; // safe: .value assignment, not innerHTML
+        nameInput.addEventListener('input', function() { allowances[i].name = this.value; });
+
+        const amtInput = document.createElement('input');
+        amtInput.id = `al_amt_${i}`;
+        amtInput.className = 'field';
+        amtInput.type = 'text';
+        amtInput.placeholder = '₹/yr';
+        amtInput.value = a.amount ? Number(a.amount).toLocaleString('en-IN') : '';
+        amtInput.addEventListener('input', function() {
+          allowances[i].amount = parseFloat(this.value.replace(/,/g, '')) || 0;
+          updateAllowanceNote();
+          recalc();
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'del-btn';
+        delBtn.title = 'Remove';
+        delBtn.textContent = '✕';
+        delBtn.addEventListener('click', function() { removeAllowance(i); });
+
+        row.appendChild(nameInput);
+        row.appendChild(amtInput);
+        row.appendChild(delBtn);
+        list.appendChild(row);
+      });
+      updateAllowanceNote();
+    }
+
+    function updateAllowanceNote() {
+      const total = getAllowancesTotal();
+      const note = document.getElementById('allowances_note');
+      if (total > 0) {
+        note.textContent = `Total allowances: ${fmt(total)}/yr · ${fmt(total / 12)}/month`;
+        note.classList.remove('hidden');
+      } else {
+        note.classList.add('hidden');
+      }
+    }
+
+    // ─── UI HELPERS ──────────────────────────────────────────────────────────
+    let currentRegime = 'new';
+    let lastResult = null;
+
+    function toggleMedical(on) {
+      document.getElementById('medical_row').classList.toggle('hidden', !on);
+      if (!on) document.getElementById('inp_medical').value = '';
+    }
+
+    function setRegime(r) {
+      currentRegime = r;
+      document.getElementById('btn_new').classList.toggle('active', r === 'new');
+      document.getElementById('btn_old').classList.toggle('active', r === 'old');
+      recalc();
+    }
+
+    function formatCTC(el) {
+      let v = el.value.replace(/[^0-9]/g, '');
+      el.value = v ? Number(v).toLocaleString('en-IN') : '';
+    }
+
+    function getRaw(id) {
+      const el = document.getElementById(id);
+      return el ? (parseFloat(el.value.replace(/,/g, '')) || 0) : 0;
+    }
+
+    function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+    // ─── RECALC ──────────────────────────────────────────────────────────────
+    function recalc() {
+      const ctc = getRaw('inp_ctc');
+      const hraOverride = getRaw('inp_hra');
+      const cityType = document.getElementById('inp_city').value;
+      const epfChoice = document.getElementById('inp_epf').value;
+      const nps = getRaw('inp_nps');
+      const ptAmount = getRaw('inp_pt');
+      const bonusTarget = getRaw('inp_bonus');
+      const bonusFreq = document.getElementById('inp_bonus_freq').value;
+      const bonusPct = parseFloat(document.getElementById('inp_bonus_pct').value) || 100;
+      const medInsurance = getRaw('inp_medical');
+      const hasGratuity = document.getElementById('chk_gratuity').checked;
+      const basicOverride = getRaw('inp_basic_override');
+      const allowancesTotal = getAllowancesTotal();
+
+      const vpf = getRaw('inp_vpf');
+      const opts = {
+        ctc, hraOverride, cityType, epfChoice, npsAnnual: nps, vpfAnnual: vpf, ptAmount,
+        regime: currentRegime, bonusTarget, bonusFreq, bonusPct,
+        allowancesTotal, medInsurance, hasGratuity, basicOverride
+      };
+      const r = calcSalary(opts);
+      lastResult = r;
+
+      const blank = id => { const el = document.getElementById(id); if (el) el.textContent = '₹ —'; };
+
+      if (!r) {
+        ['live_monthly', 'live_gross', 'live_tax', 'live_epf_ee', 'live_epf_er', 'live_pt', 'live_deductions']
+          .forEach(blank);
+        ['computed_fixed', 'computed_gratuity'].forEach(blank);
+        const bh = document.getElementById('computed_basic_hint');
+        const bi = document.getElementById('inp_basic_override');
+        if (bh) bh.textContent = '';
+        if (bi) bi.placeholder = 'Auto — 50% of fixed salary';
+        document.getElementById('liquid_fill').style.height = '0%';
+        document.getElementById('regime_compare').classList.add('hidden');
+        document.getElementById('bonus_summary').classList.add('hidden');
+        document.getElementById('live_bonus_row').classList.add('hidden');
+        document.getElementById('live_avg_row').classList.add('hidden');
+        return;
+      }
+
+      // Computed display fields
+      document.getElementById('computed_fixed').textContent = fmt(r.fixedSalary) + '/yr';
+      document.getElementById('computed_gratuity').textContent = hasGratuity ? fmt(r.gratuity) + '/yr' : '—';
+
+      // Basic hint
+      const basicHint = document.getElementById('computed_basic_hint');
+      const basicInput = document.getElementById('inp_basic_override');
+      const autoBasic = fmt(r.fixedSalary * 0.5) + '/yr';
+      if (basicHint) basicHint.textContent = basicOverride > 0 ? 'Override active' : 'Auto: ' + autoBasic;
+      if (basicInput && !basicOverride) basicInput.placeholder = 'Auto — ' + autoBasic;
+
+      // HRA hint
+      const cityType2 = document.getElementById('inp_city').value;
+      const hraOverride2 = getRaw('inp_hra');
+      const autoHRA = fmt(r.basic * (cityType2 === 'metro' ? 0.5 : 0.4)) + '/yr';
+      const hraHint = document.getElementById('computed_hra_hint');
+      const hraInput = document.getElementById('inp_hra');
+      if (hraHint) hraHint.textContent = hraOverride2 > 0 ? 'Override active' : 'Auto: ' + autoHRA;
+      if (hraInput && !hraOverride2) hraInput.placeholder = 'Auto — ' + autoHRA;
+
+      // EPF hint
+      const epfHint = document.getElementById('computed_epf_hint');
+      if (epfHint) epfHint.textContent = r.mEmployeeEpf > 0 ? 'Auto: ' + fmt(r.employeeEpf) + '/yr' : 'Opted out';
+
+      // Sidebar
+      document.getElementById('live_monthly').textContent = fmt(r.mNet);
+      document.getElementById('live_gross').textContent = fmt(r.mFixedGross);
+      document.getElementById('live_tax').textContent = '−' + fmt(r.mTax);
+      document.getElementById('live_epf_ee').textContent = r.mEmployeeEpf > 0 ? '−' + fmt(r.mEmployeeEpf) : '₹0';
+      document.getElementById('live_epf_er').textContent = r.mEmployerEpf > 0 ? '−' + fmt(r.mEmployerEpf) : '₹0';
+      document.getElementById('live_pt').textContent = r.mPT > 0 ? '−' + fmt(r.mPT) : '₹0';
+      const npsRow = document.getElementById('live_nps_row');
+      if (r.mNPS > 0) {
+        document.getElementById('live_nps').textContent = '−' + fmt(r.mNPS);
+        npsRow.classList.remove('hidden');
+      } else {
+        npsRow.classList.add('hidden');
+      }
+      const vpfRow = document.getElementById('live_vpf_row');
+      if (r.mVPF > 0) {
+        document.getElementById('live_vpf').textContent = '−' + fmt(r.mVPF);
+        vpfRow.classList.remove('hidden');
+      } else {
+        vpfRow.classList.add('hidden');
+      }
+      document.getElementById('live_deductions').textContent = '−' + fmt(r.mDed);
+      document.getElementById('liquid_fill').style.height = Math.min(90, Math.max(5, r.netPct)) + '%';
+
+      // Bonus sidebar rows
+      if (r.effectiveBonus > 0) {
+        const bonusMonthNet = r.mNet + r.bonusPerPayment;
+        document.getElementById('live_bonus_month').textContent = fmt(bonusMonthNet);
+        document.getElementById('live_avg').textContent = fmt(r.avgMonthlyNet);
+        document.getElementById('live_bonus_row').classList.remove('hidden');
+        document.getElementById('live_avg_row').classList.remove('hidden');
+        // Bonus summary in variable pay section
+        document.getElementById('computed_bonus').textContent = fmt(r.effectiveBonus);
+        document.getElementById('computed_bonus_per').textContent = fmt(r.bonusPerPayment) + ' × ' + r.bonusMonthNums.length;
+        document.getElementById('bonus_summary').classList.remove('hidden');
+      } else {
+        document.getElementById('live_bonus_row').classList.add('hidden');
+        document.getElementById('live_avg_row').classList.add('hidden');
+        document.getElementById('bonus_summary').classList.add('hidden');
+      }
+
+      // Regime note
+      const note = document.getElementById('regime_note');
+      note.textContent = currentRegime === 'new'
+        ? `Std deduction ₹75,000. ${r.taxable <= 1200000 ? '87A rebate — zero income tax.' : 'No 80C/80D available.'}`
+        : 'Std deduction ₹50,000. EPF & NPS deductible under 80C/80CCD.';
+
+      // Regime comparison
+      const rNew = calcSalary({ ...opts, regime: 'new' });
+      const rOld = calcSalary({ ...opts, regime: 'old' });
+      if (rNew && rOld) {
+        document.getElementById('regime_compare').classList.remove('hidden');
+        document.getElementById('cmp_new').textContent = fmt(rNew.mNet) + '/mo';
+        document.getElementById('cmp_old').textContent = fmt(rOld.mNet) + '/mo';
+        const diff = Math.round(rNew.mNet - rOld.mNet);
+        const winner = diff >= 0 ? 'new' : 'old';
+        document.getElementById('cmp_verdict').textContent =
+          `✓ ${winner === 'new' ? 'New' : 'Old'} regime saves ${fmt(Math.abs(diff))}/month`;
+        document.getElementById('cmp_verdict').style.color = '#44e2cd';
+      }
+    }
+
+    // ─── FEEDBACK WIDGET ─────────────────────────────────────────────────────
+    let calcReaction = null;
+
+    async function reactCalc(type, btn) {
+      document.querySelectorAll('#calc_reaction_btns .reaction-btn').forEach(b => b.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+      document.getElementById('calc_reaction_thanks').classList.remove('hidden');
+      calcReaction = type;
+      fetch('/.netlify/functions/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ How_Accurate: type })
+      }).catch(() => { });
+    }
+
+    async function submitCalcFeedback() {
+      const details = document.getElementById('calc_fb_details') ? document.getElementById('calc_fb_details').value.trim() : null;
+      const btn = document.querySelector('#calc_feedback_form .liquid-btn');
+      if (btn) { btn.disabled = true; btn.innerHTML = 'Sending…'; }
+
+      try {
+        const res = await fetch('/.netlify/functions/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ How_Accurate: calcReaction || null, feedback: details || null })
+        });
+        if (!res.ok) throw new Error('Network error');
+      } catch (e) {
+        console.log('feedback skipped:', e.message);
+        if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;">send</span> Submit Anonymous Feedback'; }
+        return;
+      }
+      const errEl = document.getElementById('calc_fb_error');
+      if (errEl) errEl.classList.add('hidden');
+      document.getElementById('calc_fb_sent').classList.remove('hidden');
+      document.getElementById('calc_feedback_form').querySelectorAll('input,select,textarea').forEach(el => { el.value = ''; el.disabled = true; });
+      if (btn) { btn.style.display = 'none'; }
+    }
+
+    // ─── VIEW INSIGHTS ────────────────────────────────────────────────────────
+    async function viewInsights() {
+      if (!lastResult) { alert('Please enter your CTC and calculate first.'); return; }
+      // Persist current results + inputs
+      localStorage.setItem('ihs_result', JSON.stringify(lastResult));
+      localStorage.setItem('ihs_inputs', JSON.stringify({
+        ctc: getRaw('inp_ctc'),
+        hraOverride: getRaw('inp_hra'),
+        cityType: document.getElementById('inp_city').value,
+        epfChoice: document.getElementById('inp_epf').value,
+        nps: getRaw('inp_nps'),
+        vpf: getRaw('inp_vpf'),
+        ptAmount: getRaw('inp_pt'),
+        bonusTarget: getRaw('inp_bonus'),
+        bonusFreq: document.getElementById('inp_bonus_freq').value,
+        bonusPct: parseFloat(document.getElementById('inp_bonus_pct').value) || 100,
+        basicOverride: getRaw('inp_basic_override'),
+        medInsurance: getRaw('inp_medical'),
+        hasGratuity: document.getElementById('chk_gratuity').checked,
+        allowances,
+        regime: currentRegime
+      }));
+      // Anonymous log — CTC only, no personal data
+      fetch('/api/log-calc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ctc: lastResult.ctc || null })
+      }).catch(() => { }); // fire-and-forget
+      window.location.href = 'insights.html';
+    }
+
+    // ─── VISITOR COUNTER ─────────────────────────────────────────────────────
+    (function () {
+      async function initCounter() {
+        try {
+          const increment = !sessionStorage.getItem('ihs_visited');
+          const res = await fetch('/api/analytics', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ page: 'in-hand-salary', increment })
+          });
+          if (increment) sessionStorage.setItem('ihs_visited', 'true');
+          const data = await res.json();
+          if (data.view_count != null) {
+            const count = Number(data.view_count).toLocaleString('en-IN');
+            const el = document.getElementById('visitor_count');
+            const pill = document.getElementById('visitor_pill');
+            const mel = document.getElementById('mobile_visitor_count');
+            if (el) el.textContent = count;
+            if (mel) mel.textContent = count;
+            if (pill) pill.style.opacity = '1';
+          }
+        } catch (e) { console.error('Counter:', e); }
+      }
+      window.addEventListener('DOMContentLoaded', initCounter);
+    })();
+
+    // ─── THEME TOGGLE ────────────────────────────────────────────────────────
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('ihs_theme', isDark ? 'dark' : 'light');
+      const icon = document.getElementById('theme_icon');
+      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      const mobIcon = document.getElementById('mob_theme_icon');
+      if (mobIcon) mobIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+
+    // ─── INIT & RESTORE ──────────────────────────────────────────────────────
+    window.addEventListener('DOMContentLoaded', () => {
+      // sync theme icon
+      const themeIcon = document.getElementById('theme_icon');
+      const isDarkInit = document.documentElement.classList.contains('dark');
+      if (themeIcon) themeIcon.textContent = isDarkInit ? 'light_mode' : 'dark_mode';
+      const mobThemeIcon = document.getElementById('mob_theme_icon');
+      if (mobThemeIcon) mobThemeIcon.textContent = isDarkInit ? 'light_mode' : 'dark_mode';
+      const qCtc = localStorage.getItem('ihs_quick_ctc');
+      let profile = {}; try { profile = JSON.parse(localStorage.getItem('ihs_profile') || '{}'); } catch { profile = {}; }
+
+      if (qCtc) {
+        // Fresh start from home page — only populate CTC, leave everything else at defaults
+        document.getElementById('inp_ctc').value = Number(qCtc).toLocaleString('en-IN');
+        localStorage.removeItem('ihs_quick_ctc');
+      } else {
+        // Returning to the page directly — restore previous session
+        const prev = JSON.parse(localStorage.getItem('ihs_inputs') || '{}');
+        if (prev.ctc) {
+          document.getElementById('inp_ctc').value = Number(prev.ctc).toLocaleString('en-IN');
+          if (prev.hraOverride) document.getElementById('inp_hra').value = Number(prev.hraOverride).toLocaleString('en-IN');
+          document.getElementById('inp_city').value = prev.cityType || 'metro';
+          document.getElementById('inp_epf').value = prev.epfChoice || '12pct';
+          if (prev.nps) document.getElementById('inp_nps').value = Number(prev.nps).toLocaleString('en-IN');
+          if (prev.vpf) document.getElementById('inp_vpf').value = Number(prev.vpf).toLocaleString('en-IN');
+          if (prev.ptAmount) document.getElementById('inp_pt').value = Number(prev.ptAmount).toLocaleString('en-IN');
+          if (prev.bonusTarget) document.getElementById('inp_bonus').value = Number(prev.bonusTarget).toLocaleString('en-IN');
+          document.getElementById('inp_bonus_freq').value = prev.bonusFreq || 'yearly';
+          document.getElementById('inp_bonus_pct').value = prev.bonusPct || 100;
+          document.getElementById('bonus_pct_label').textContent = (prev.bonusPct || 100) + '%';
+          if (prev.basicOverride) document.getElementById('inp_basic_override').value = Number(prev.basicOverride).toLocaleString('en-IN');
+          if (prev.medInsurance) { document.getElementById('inp_medical').value = Number(prev.medInsurance).toLocaleString('en-IN'); document.getElementById('medical_row').classList.remove('hidden'); }
+          if (prev.hasGratuity) { document.getElementById('chk_gratuity').checked = true; }
+          if (Array.isArray(prev.allowances) && prev.allowances.length > 0) {
+            allowances = prev.allowances;
+            renderAllowanceRows();
+          }
+          if (prev.regime) setRegime(prev.regime);
+        }
+      }
+
+      if (profile.cityType && !qCtc) document.getElementById('inp_city').value = profile.cityType;
+      recalc();
+    });
+  </script>
+
+  <!-- ═══ GLOBAL FEEDBACK MODAL ════════════════════════════════════════════ -->
+  <div id="global_fb_modal" class="fixed inset-0 z-[200] flex items-center justify-center p-4 hidden"
+    onclick="if(event.target===this)closeFeedbackModal()">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="glass-panel rounded-2xl p-6 w-full max-w-sm relative z-10"
+      style="box-shadow:0 24px 64px rgba(0,0,0,0.45);">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Share Feedback</h3>
+        <button onclick="closeFeedbackModal()"
+          class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors text-on-surface-variant">
+          <span class="material-symbols-outlined" style="font-size:20px;">close</span>
+        </button>
+      </div>
+      <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3">How accurate is
+        this?</p>
+      <div id="gfb_reaction_btns" class="flex gap-2 mb-2">
+        <button onclick="reactGlobal('accurate',this)"
+          class="reaction-btn flex-1 py-2 rounded-lg border border-white/10 bg-white/5 text-sm font-medium text-on-surface transition-all"
+          style="font-size:13px;">🎯 Spot on</button>
+        <button onclick="reactGlobal('close',this)"
+          class="reaction-btn flex-1 py-2 rounded-lg border border-white/10 bg-white/5 text-sm font-medium text-on-surface transition-all"
+          style="font-size:13px;">🤔 Close</button>
+        <button onclick="reactGlobal('off',this)"
+          class="reaction-btn flex-1 py-2 rounded-lg border border-white/10 bg-white/5 text-sm font-medium text-on-surface transition-all"
+          style="font-size:13px;">😕 Off</button>
+      </div>
+      <div id="gfb_reaction_thanks" class="hidden text-xs text-secondary mb-2">Thanks for the rating!</div>
+      <div class="flex flex-col gap-3 mt-4">
+        <textarea id="gfb_details" rows="3" placeholder="Tell us more…" class="field w-full"
+          style="resize:none;"></textarea>
+        <button onclick="submitGlobalFeedback()" id="gfb_submit_btn"
+          class="liquid-btn w-full py-2.5 rounded-full text-white text-sm font-semibold flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined" style="font-size:16px;">send</span> Submit Anonymous Feedback
+        </button>
+        <div id="gfb_sent" class="hidden text-xs text-secondary text-center">✓ Feedback sent — thank you!</div>
+        <div id="gfb_error" class="hidden text-xs text-error text-center"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let _gfbReaction = null;
+
+    function openFeedbackModal() {
+      document.getElementById('global_fb_modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeFeedbackModal() {
+      document.getElementById('global_fb_modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFeedbackModal(); });
+
+    async function reactGlobal(type, btn) {
+      document.querySelectorAll('#gfb_reaction_btns .reaction-btn').forEach(b => b.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+      document.getElementById('gfb_reaction_thanks').classList.remove('hidden');
+      _gfbReaction = type;
+      let result; try { result = JSON.parse(localStorage.getItem('ihs_result') || '{}'); } catch { result = {}; }
+      fetch('/.netlify/functions/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ How_Accurate: type })
+      }).catch(() => { });
+    }
+
+    async function submitGlobalFeedback() {
+      const details = document.getElementById('gfb_details').value.trim();
+      const btn = document.getElementById('gfb_submit_btn');
+      if (btn) { btn.disabled = true; btn.innerHTML = 'Sending…'; }
+      let result; try { result = JSON.parse(localStorage.getItem('ihs_result') || '{}'); } catch { result = {}; }
+      try {
+        const res = await fetch('/.netlify/functions/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ How_Accurate: _gfbReaction || null, feedback: details || null })
+        });
+        if (!res.ok) throw new Error('Network error');
+      } catch (e) { console.log('feedback skipped:', e.message); if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;">send</span> Submit Anonymous Feedback'; } return; }
+      const errEl = document.getElementById('gfb_error');
+      if (errEl) errEl.classList.add('hidden');
+      document.getElementById('gfb_sent').classList.remove('hidden');
+      ['gfb_details'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
+      if (btn) { btn.style.display = 'none'; }
+    }
+  </script>
+</body>
+
+</html>
